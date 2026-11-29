@@ -14,115 +14,260 @@
     <meta property="og:type" content="website">
     <title>Grand-Leakage - Professional News Portal</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-notice-banner {
+            display: none;
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-bottom: 2px solid #ef4444;
+            padding: 0.85rem 1.5rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.95rem;
+            color: #991b1b;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.15);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-notice-banner.show {
+            display: flex;
+        }
+
+        .auth-notice-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 500;
+        }
+
+        .btn-notice-login {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+
+        .btn-notice-login:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .user-auth-badge {
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .user-auth-badge.show {
+            display: inline-flex;
+        }
+
+        .btn-logout-nav {
+            display: none;
+            align-items: center;
+            gap: 0.35rem;
+            height: 40px;
+            padding: 0 1rem;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: var(--radius-md);
+            color: #fca5a5;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .btn-logout-nav.show {
+            display: inline-flex;
+        }
+
+        .btn-logout-nav:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 
 <body class="body">
+    <!-- Security notification banner for redirected unauthenticated users -->
+    <div id="authNoticeBanner" class="auth-notice-banner">
+        <div class="auth-notice-left">
+            <ion-icon name="lock-closed" style="font-size: 1.3rem; color: #ef4444; flex-shrink: 0;"></ion-icon>
+            <span><strong>Authentication Required:</strong> You must be signed in with a registered account to publish news articles.</span>
+        </div>
+        <button type="button" class="btn-notice-login" onclick="triggerLoginModal()">Sign In Now</button>
+    </div>
+
     <header>
-        <h1 class="title">
-            <marquee><span class="highlight">Grand-Leakage</span> - News Portal.Com</marquee>
-        </h1>
-        <nav class="nav">
-            <div class="category-filter">
-                <label for="categorySelect"
-                    style="color: var(--text-light); margin-right: 0.5rem; font-weight: 600;">Category:</label>
-                <select id="categorySelect" class="category-select" onchange="filterByCategory(this.value)">
-                    <option value="All">All News</option>
-                    <option value="Politics">Politics</option>
-                    <option value="Sports">Sports</option>
-                    <option value="Technology">Technology</option>
-                    <option value="Business">Business</option>
-                    <option value="Entertainment">Entertainment</option>
-                    <option value="Health">Health</option>
-                    <option value="Science">Science</option>
-                    <option value="World">World</option>
-                    <option value="Local">Local</option>
-                    <option value="Other">Other</option>
-                </select>
-            </div>
-            <a href="https://www.instagram.com/haris984290">
-                <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
+        <div class="ticker-bar">
+            <span class="live-badge"><span class="live-pulse"></span>BREAKING NEWS</span>
+            <h1 class="title">
+                <marquee scrollamount="6"><span class="highlight">Grand-Leakage</span> - Stay Ahead with Real-Time Global Headlines & In-Depth Reporting | News Portal.Com</marquee>
+            </h1>
+        </div>
+        <div class="header-main-row">
+            <a href="index.html" class="brand-mark">
+                <div class="brand-icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+                <span>Grand<span class="highlight">-Leakage</span></span>
             </a>
-            <button class="buttonLogin">Login</button>
-        </nav>
+            <nav class="nav">
+                <div class="category-filter">
+                    <label for="categorySelect"
+                        style="color: var(--text-light); margin-right: 0.5rem; font-weight: 600; font-size: 0.88rem; display: flex; align-items: center; gap: 0.35rem;">
+                        <ion-icon name="filter-outline"></ion-icon> Filter:
+                    </label>
+                    <select id="categorySelect" class="category-select" onchange="filterByCategory(this.value)">
+                        <option value="All">All News</option>
+                        <option value="Politics">Politics</option>
+                        <option value="Sports">Sports</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Business">Business</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Health">Health</option>
+                        <option value="Science">Science</option>
+                        <option value="World">World</option>
+                        <option value="Local">Local</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer" title="Follow us on Instagram">
+                    <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
+                </a>
+                
+                <span class="user-auth-badge" id="userAuthBadge">
+                    <ion-icon name="person-circle-outline"></ion-icon>
+                    <span id="userAuthEmail"></span>
+                </span>
+
+                <button class="buttonLogin" id="mainAuthBtn">
+                    <ion-icon name="person-circle-outline" style="font-size: 1.2rem;"></ion-icon>
+                    <span id="loginBtnLabel">Login</span>
+                </button>
+
+                <button class="btn-logout-nav" id="navLogoutBtn" onclick="handleNavLogout()">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    <span>Logout</span>
+                </button>
+            </nav>
+        </div>
     </header>
+
     <div id="cover" class="cover">
         <div class="wrapper">
-            <span class="closeIcon"><ion-icon name="close-outline"></ion-icon></span>
+            <span class="closeIcon" title="Close"><ion-icon name="close-outline"></ion-icon></span>
             <div class="loginBox">
-                <h2>Login</h2>
+                <h2>Welcome Back</h2>
+                <p class="auth-subtitle">Sign in to your Grand-Leakage account to publish and manage news</p>
                 <div class="inputbox">
+                    <input type="email" name="email" id="emailL" placeholder=" " required>
+                    <label>Email Address</label>
                     <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
-                    <input type="email" name="email" id="emailL" required>
-                    <label>Email</label>
                 </div>
                 <div class="inputbox">
-                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
-                    <input type="password" name="password" id="passwordL" required>
+                    <input type="password" name="password" id="passwordL" placeholder=" " required>
                     <label>Password</label>
+                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
                 </div>
-                <input type="submit" id="signin" value="Login" class="btn">
+                <input type="submit" id="signin" value="Sign In & Publish" class="btn">
                 <div class="loginRegister">
-                    <p>Don't Have an account <a href="#" class="registerlink">Register</a></p>
+                    <p>Don't have an account? <a href="#" class="registerlink">Create one</a></p>
                 </div>
             </div>
 
             <div class="registerBox">
-                <h2>Register</h2>
+                <h2>Join Portal</h2>
+                <p class="auth-subtitle">Create a publisher account on Grand-Leakage</p>
                 <div class="form">
                     <div class="inputbox">
+                        <input type="email" name="email" id="emailC" placeholder=" " required>
+                        <label>Email Address</label>
                         <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
-                        <input type="email" name="email" id="emailC" required>
-                        <label>Email</label>
                     </div>
                     <div class="inputbox">
-                        <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
-                        <input type="password" name="password" id="passwordC" required>
+                        <input type="password" name="password" id="passwordC" placeholder=" " required>
                         <label>Password</label>
+                        <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
                     </div>
                     <input type="submit" id="signup" value="Create Account" class="btn">
                     <div class="loginRegister">
-                        <p> Alredy have an account <a href="#" class="loginlink">Login</a></p>
+                        <p>Already have an account? <a href="#" class="loginlink">Sign In</a></p>
                     </div>
                 </div>
-
             </div>
-
-
         </div>
     </div>
 
     <main id="main">
         <section id="top-news">
-            <h2>News</h2>
+            <div class="section-header">
+                <h2>Top Stories & Updates</h2>
+                <div style="font-size: 0.9rem; color: var(--slate-500); font-weight: 500;">
+                    Real-time independent journalism
+                </div>
+            </div>
             <div id="news-articles">
-                <!-- News articles will be dynamically added here -->
+                <!-- News articles dynamically populated here -->
+                <div class="empty-news-state">
+                    <ion-icon name="sync-outline" style="animation: spin 1.2s linear infinite;"></ion-icon>
+                    <h3>Loading latest news...</h3>
+                    <p>Connecting to Grand-Leakage dispatch</p>
+                </div>
             </div>
             <div class="pagination">
-                <button id="prev-btn" disabled>Previous</button>
-                <span id="page-info"></span>
-                <button id="next-btn" disabled>Next</button>
+                <button id="prev-btn" disabled>
+                    <ion-icon name="arrow-back-outline"></ion-icon> Previous
+                </button>
+                <span id="page-info">Page 1 of 1</span>
+                <button id="next-btn" disabled>
+                    Next <ion-icon name="arrow-forward-outline"></ion-icon>
+                </button>
             </div>
         </section>
     </main>
 
     <footer>
-        <a href="https://www.instagram.com/haris984290">
-            <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
-        </a>
-        <p><span class="highlight">&copy; 2024 Grand-Leakage News Portal.</span> All rights reserved.</p>>
-        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
-            <a href="terms.html" style="color: #48bb78; text-decoration: none; margin: 0 1rem;">Terms & Conditions</a> |
-            <a href="terms.html#privacy" style="color: #48bb78; text-decoration: none; margin: 0 1rem;">Privacy
-                Policy</a>
-        </p>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand-icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+                <span>Grand<span class="highlight">-Leakage</span> News Portal</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="terms.html#privacy">Privacy Policy</a>
+                <a href="javascript:void(0)" onclick="handlePublishClick()">Publish Article</a>
+                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer">
+                <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
+            </a>
+            <p class="footer-copyright">
+                <span class="highlight">&copy; 2024-2026 Grand-Leakage News Portal.</span> All rights reserved.
+            </p>
+        </div>
     </footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
         import { getDatabase, ref, get, child } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
+        import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAGYH0CeVCQDESjcJdvikoKmeOyhLCYoyk",
@@ -134,7 +279,6 @@
             measurementId: "G-B4GCWFR374"
         };
 
-
         // Initialize Firebase
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
@@ -144,13 +288,103 @@
         let allArticles = [];
         let filteredArticles = [];
         let currentPage = 1;
-        const articlesPerPage = 5;
+        const articlesPerPage = 6;
         let currentCategory = 'All';
+        let currentAuthUser = null;
 
         const newsContainer = document.getElementById('news-articles');
         const prevBtn = document.getElementById('prev-btn');
         const nextBtn = document.getElementById('next-btn');
         const pageInfo = document.getElementById('page-info');
+        const mainAuthBtn = document.getElementById('mainAuthBtn');
+        const loginBtnLabel = document.getElementById('loginBtnLabel');
+        const userAuthBadge = document.getElementById('userAuthBadge');
+        const userAuthEmail = document.getElementById('userAuthEmail');
+        const navLogoutBtn = document.getElementById('navLogoutBtn');
+        const authNoticeBanner = document.getElementById('authNoticeBanner');
+
+        // Check URL parameters for security redirects
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('login') === 'required') {
+            if (authNoticeBanner) {
+                authNoticeBanner.classList.add('show');
+            }
+            triggerLoginModal();
+        }
+
+        // Trigger login popup modal
+        window.triggerLoginModal = function () {
+            const cover = document.getElementById("cover");
+            const main = document.getElementById("main");
+            const wrapper = document.querySelector(".wrapper");
+            if (cover && main && wrapper) {
+                cover.classList.add('show');
+                cover.classList.remove('hide');
+                main.classList.add("hide");
+                wrapper.classList.add('active-popup');
+            }
+        };
+
+        // Handle clicking "Publish Article" from anywhere in the UI
+        window.handlePublishClick = function () {
+            if (currentAuthUser) {
+                window.location.href = "upload.html";
+            } else {
+                if (authNoticeBanner) {
+                    authNoticeBanner.classList.add('show');
+                }
+                triggerLoginModal();
+            }
+        };
+
+        // Handle Logout from navbar
+        window.handleNavLogout = function () {
+            signOut(auth).then(() => {
+                window.location.href = "index.html";
+            }).catch((err) => {
+                console.error("Signout error:", err);
+            });
+        };
+
+        // Listen for authentication changes to update navigation state
+        onAuthStateChanged(auth, (user) => {
+            currentAuthUser = user;
+            if (user) {
+                // User is authenticated: change button to "Publish Article"
+                if (loginBtnLabel) loginBtnLabel.textContent = "Publish";
+                if (mainAuthBtn) {
+                    mainAuthBtn.title = `Logged in as ${user.email} - Click to publish an article`;
+                    mainAuthBtn.onclick = (e) => {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        window.location.href = "upload.html";
+                    };
+                }
+                if (userAuthBadge && userAuthEmail) {
+                    userAuthEmail.textContent = user.email ? user.email.split('@')[0] : 'Publisher';
+                    userAuthBadge.classList.add('show');
+                }
+                if (navLogoutBtn) {
+                    navLogoutBtn.classList.add('show');
+                }
+                if (authNoticeBanner) {
+                    authNoticeBanner.classList.remove('show');
+                }
+            } else {
+                // User is not logged in: restore Login button
+                if (loginBtnLabel) loginBtnLabel.textContent = "Login";
+                if (mainAuthBtn) {
+                    mainAuthBtn.title = "Login to Grand-Leakage";
+                    mainAuthBtn.onclick = null;
+                }
+                if (userAuthBadge) {
+                    userAuthBadge.classList.remove('show');
+                }
+                if (navLogoutBtn) {
+                    navLogoutBtn.classList.remove('show');
+                }
+            }
+        });
 
         // Fetch articles from Firebase
         function fetchArticles() {
@@ -158,21 +392,35 @@
             get(dbRef).then((snapshot) => {
                 if (snapshot.exists()) {
                     allArticles = Object.values(snapshot.val());
-                    filteredArticles = allArticles; // Initially show all
+                    filteredArticles = allArticles;
                     displayArticles();
                     updatePaginationControls();
                 } else {
-                    console.log("No data available");
+                    newsContainer.innerHTML = `
+                        <div class="empty-news-state">
+                            <ion-icon name="document-text-outline"></ion-icon>
+                            <h3>No articles published yet</h3>
+                            <p>Be the first to publish a breaking story on Grand-Leakage!</p>
+                        </div>
+                    `;
+                    pageInfo.textContent = 'Page 1 of 1';
                 }
             }).catch((error) => {
                 console.error(error);
+                newsContainer.innerHTML = `
+                    <div class="empty-news-state">
+                        <ion-icon name="alert-circle-outline"></ion-icon>
+                        <h3>Unable to load news feed</h3>
+                        <p>Please check your connection and refresh.</p>
+                    </div>
+                `;
             });
         }
 
         // Filter articles by category
         window.filterByCategory = function (category) {
             currentCategory = category;
-            currentPage = 1; // Reset to first page
+            currentPage = 1;
 
             if (category === 'All') {
                 filteredArticles = allArticles;
@@ -187,14 +435,27 @@
         // Display articles based on the current page
         function displayArticles() {
             newsContainer.innerHTML = '';
+            if (filteredArticles.length === 0) {
+                newsContainer.innerHTML = `
+                    <div class="empty-news-state">
+                        <ion-icon name="newspaper-outline"></ion-icon>
+                        <h3>No news found in category "${currentCategory}"</h3>
+                        <p>Select another category or view all news.</p>
+                    </div>
+                `;
+                return;
+            }
+
             const startIndex = (currentPage - 1) * articlesPerPage;
             const endIndex = startIndex + articlesPerPage;
             const currentArticles = filteredArticles.slice(startIndex, endIndex);
 
             currentArticles.forEach(article => {
-                // Determine what to display for publisher
-                const publisherDisplay = article.PublisherName || article.PublisherEmail || 'Anonymous';
+                const publisherDisplay = article.PublisherName || article.PublisherEmail || 'Grand-Leakage Staff';
                 const contactDisplay = article.ContactDetail || '';
+                const fallbackImg = 'images/back9.jpg';
+                const imgSrc = article.ImgUrl ? article.ImgUrl : fallbackImg;
+                const encodedTitle = encodeURIComponent(article.Title || '');
 
                 const articleHTML = `
                     <article class="artical">
@@ -202,16 +463,28 @@
                             <table>
                                 <tr>
                                     <td class="td1">
-                                        <small class="newsSmall">${article.Datetime}</small>
-                                        <img src="${article.ImgUrl}" class="newsImg">
-                                        <a href="news-article.html?title=${article.Title}"><h4 class="newsTitle">${article.Title}</h4></a>
+                                        <small class="newsSmall">
+                                            <ion-icon name="time-outline" style="vertical-align: -1px; margin-right: 3px;"></ion-icon>
+                                            ${article.Datetime || 'Recent'}
+                                        </small>
+                                        <a href="news-article.html?title=${encodedTitle}">
+                                            <img src="${imgSrc}" class="newsImg" alt="${article.Title || 'News'}" onerror="this.onerror=null; this.src='images/back9.jpg';">
+                                        </a>
                                     </td>
                                     <td class="td2">
-                                        <h5 class="newsSubject">${article.Subject}</h5>
-                                        <p class="newsContent">${article.Content}</p>
-                                        <div class="publisher-info" style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-secondary);">
-                                            <strong style="color: var(--primary-color);">📝 Published by:</strong> ${publisherDisplay}
-                                            ${contactDisplay ? `<br><strong style="color: var(--primary-color);">📞 Contact:</strong> ${contactDisplay}` : ''}
+                                        <h5 class="newsSubject">${article.Subject || 'News'}</h5>
+                                        <a href="news-article.html?title=${encodedTitle}">
+                                            <h4 class="newsTitle">${article.Title || 'Untitled Story'}</h4>
+                                        </a>
+                                        <p class="newsContent">${article.Content || ''}</p>
+                                        <div class="publisher-info">
+                                            <div>
+                                                <strong style="color: var(--primary);">
+                                                    <ion-icon name="create-outline" style="vertical-align: -2px;"></ion-icon>
+                                                    By:
+                                                </strong> ${publisherDisplay}
+                                            </div>
+                                            ${contactDisplay ? `<div><strong style="color: var(--slate-600);"><ion-icon name="call-outline" style="vertical-align: -2px;"></ion-icon> Contact:</strong> ${contactDisplay}</div>` : ''}
                                         </div>
                                     </td>
                                 </tr>
@@ -225,9 +498,10 @@
 
         // Update pagination controls
         function updatePaginationControls() {
-            pageInfo.textContent = `Page ${currentPage} of ${Math.ceil(filteredArticles.length / articlesPerPage)}`;
-            prevBtn.disabled = currentPage === 1;
-            nextBtn.disabled = currentPage * articlesPerPage >= filteredArticles.length;
+            const totalPages = Math.ceil(filteredArticles.length / articlesPerPage) || 1;
+            pageInfo.textContent = `Page ${currentPage} of ${totalPages}`;
+            prevBtn.disabled = currentPage <= 1;
+            nextBtn.disabled = currentPage >= totalPages;
         }
 
         // Event listeners for pagination buttons
@@ -236,61 +510,73 @@
                 currentPage--;
                 displayArticles();
                 updatePaginationControls();
+                window.scrollTo({ top: document.getElementById('top-news').offsetTop - 80, behavior: 'smooth' });
             }
         });
 
         nextBtn.addEventListener('click', () => {
-            if (currentPage * articlesPerPage < allArticles.length) {
+            const totalPages = Math.ceil(filteredArticles.length / articlesPerPage);
+            if (currentPage < totalPages) {
                 currentPage++;
                 displayArticles();
                 updatePaginationControls();
+                window.scrollTo({ top: document.getElementById('top-news').offsetTop - 80, behavior: 'smooth' });
             }
         });
 
         // Initial fetch of articles
         fetchArticles();
 
+        // Create new user account
+        const signup = document.getElementById("signup");
+        const signin = document.getElementById("signin");
 
-        // Create new user account .....
-        signup.addEventListener("click", (e) => {
-            var email = document.getElementById("emailC").value;
-            var password = document.getElementById("passwordC").value;
-            console.log(auth);
+        if (signup) {
+            signup.addEventListener("click", (e) => {
+                var email = document.getElementById("emailC").value;
+                var password = document.getElementById("passwordC").value;
 
-            createUserWithEmailAndPassword(auth, email, password).then((userCredential) => {
-                const user = userCredential.user;
-                console.log("created New user account successfully....");
-                alert("created New user account successfully....");
-            })
+                if (!email || !password) {
+                    alert("Please enter both email and password.");
+                    return;
+                }
+
+                createUserWithEmailAndPassword(auth, email, password).then((userCredential) => {
+                    const user = userCredential.user;
+                    console.log("Created user account successfully");
+                    alert("Account created successfully! You can now log in to publish.");
+                    // Switch to login box
+                    document.querySelector(".wrapper").classList.remove('active');
+                })
                 .catch((error) => {
-                    const errorCode = error.code;
-                    const errorMessage = error.message;
-                    alert(errorMessage);
-                    console.log(errorMessage)
+                    alert(error.message);
+                    console.log(error.message);
                 });
-        })
-        // Login to new usert account ... 
-        signin.addEventListener("click", (e) => {
-            var email = document.getElementById("emailL").value;
-            var password = document.getElementById("passwordL").value;
+            });
+        }
 
-            signInWithEmailAndPassword(auth, email, password).then((userCredential) => {
-                const user = userCredential.user;
-                console.log("successfully loggedin", user);
-                window.location.href = "upload.html";
-            })
+        // Login to user account
+        if (signin) {
+            signin.addEventListener("click", (e) => {
+                var email = document.getElementById("emailL").value;
+                var password = document.getElementById("passwordL").value;
+
+                if (!email || !password) {
+                    alert("Please enter both email and password.");
+                    return;
+                }
+
+                signInWithEmailAndPassword(auth, email, password).then((userCredential) => {
+                    const user = userCredential.user;
+                    console.log("Successfully logged in", user);
+                    window.location.href = "upload.html";
+                })
                 .catch((error) => {
-                    const errorCode = error.code;
-                    const errorMessage = error.message;
-                    alert(errorMessage);
-                    console.log(errorMessage)
+                    alert(error.message);
+                    console.log(error.message);
                 });
-
-        })
-
-
-
-
+            });
+        }
     </script>
     <script src="login1.js"></script>
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>

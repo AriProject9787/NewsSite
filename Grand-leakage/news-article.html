@@ -1,30 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>News Article</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Read full news article on Grand-Leakage News Portal">
+    <meta name="theme-color" content="#2563eb">
+    <title>News Article - Grand-Leakage</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .article-view-wrapper {
+            max-width: 920px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
+        .article-card-main {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--slate-200);
+        }
+
+        .article-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--slate-100);
+        }
+
+        .article-meta-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.85rem;
+            color: var(--slate-600);
+            background: var(--slate-100);
+            padding: 0.3rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-weight: 500;
+        }
+
+        .article-headline {
+            font-family: var(--font-editorial);
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 800;
+            line-height: 1.25;
+            color: var(--slate-900);
+            margin-bottom: 1.75rem;
+            letter-spacing: -0.02em;
+        }
+
+        .author-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--slate-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--slate-200);
+            margin-bottom: 2rem;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, #06b6d4 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .author-info h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 0.15rem;
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: var(--slate-500);
+            margin-bottom: 0;
+        }
+
+        .article-hero-img-wrap {
+            position: relative;
+            margin-bottom: 2.25rem;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            background: var(--slate-100);
+        }
+
+        .article-hero-img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .article-body-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--slate-700);
+            white-space: pre-line;
+            margin-bottom: 2.5rem;
+        }
+
+        .article-body-text::first-letter {
+            font-family: var(--font-editorial);
+            font-size: 3.5rem;
+            float: left;
+            line-height: 0.8;
+            margin: 0.2rem 0.75rem 0 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .article-footer-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            padding-top: 1.75rem;
+            border-top: 2px solid var(--slate-100);
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            border: none;
+        }
+
+        .btn-home {
+            background: var(--slate-100);
+            color: var(--slate-800);
+        }
+
+        .btn-home:hover {
+            background: var(--slate-200);
+            transform: translateX(-3px);
+        }
+
+        .btn-copy-link {
+            background: var(--primary-50);
+            color: var(--primary);
+            border: 1px solid var(--primary-100);
+        }
+
+        .btn-copy-link:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .toast-copied {
+            display: none;
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 0.85rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-xl);
+            z-index: 3000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .toast-copied.show {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @media only screen and (max-width: 640px) {
+            .article-card-main {
+                padding: 1.75rem 1.25rem;
+            }
+
+            .article-body-text {
+                font-size: 1.05rem;
+            }
+
+            .article-footer-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-action {
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
-<body>
+
+<body class="body">
     <header>
-        <h1>News Article</h1>
+        <div class="ticker-bar">
+            <span class="live-badge"><span class="live-pulse"></span>READING DISPATCH</span>
+            <h1 class="title">
+                <marquee scrollamount="6"><span class="highlight">Grand-Leakage</span> - Stay Ahead with Real-Time Global Headlines & In-Depth Reporting | News Portal.Com</marquee>
+            </h1>
+        </div>
+        <div class="header-main-row">
+            <a href="index.html" class="brand-mark">
+                <div class="brand-icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+                <span>Grand<span class="highlight">-Leakage</span></span>
+            </a>
+            <nav class="nav">
+                <a href="index.html">
+                    <button class="buttonLogin">
+                        <ion-icon name="arrow-back-outline"></ion-icon>
+                        <span>Home</span>
+                    </button>
+                </a>
+                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer" title="Instagram">
+                    <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
+                </a>
+            </nav>
+        </div>
     </header>
-    <main id="news-article">
-        <!-- Article content will be displayed here -->
+
+    <main class="article-view-wrapper">
+        <div class="article-card-main">
+            <article id="news-article">
+                <!-- Dynamic Article Content Injected Below -->
+                <div class="empty-news-state">
+                    <ion-icon name="sync-outline" style="animation: spin 1.2s linear infinite;"></ion-icon>
+                    <h3>Loading story details...</h3>
+                    <p>Fetching full dispatch from Grand-Leakage database</p>
+                </div>
+            </article>
+        </div>
     </main>
-    
+
+    <div class="toast-copied" id="toastCopied">
+        <ion-icon name="checkmark-circle-outline" style="color: var(--accent); font-size: 1.2rem;"></ion-icon>
+        <span>Link copied to clipboard!</span>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand-icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+                <span>Grand<span class="highlight">-Leakage</span> News Portal</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="terms.html#privacy">Privacy Policy</a>
+                <a href="upload.html">Publish Article</a>
+                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <p class="footer-copyright">
+                <span class="highlight">&copy; 2024-2026 Grand-Leakage News Portal.</span> All rights reserved.
+            </p>
+        </div>
+    </footer>
 
     <script type="module">
-        // Import the firebase library
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
-        import { getDatabase, ref,set, child, get} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-        import { getAuth, createUserWithEmailAndPassword,signInWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-    
-        //firebase api key
-        
-              
+        import { getDatabase, ref, get, child } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
         const firebaseConfig = {
             apiKey: "AIzaSyAGYH0CeVCQDESjcJdvikoKmeOyhLCYoyk",
             authDomain: "grand-lekage-web.firebaseapp.com",
@@ -35,38 +303,123 @@
             measurementId: "G-B4GCWFR374"
         };
 
-        // Initialize Firebase variable
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
         const db = getDatabase(app);
-        const dbref=ref(db,'news/')
+        const dbref = ref(db, 'news/');
         const auth = getAuth();
+
         const urlParams = new URLSearchParams(window.location.search);
         const title = urlParams.get('title');
-        console.log(title);
-        get(child(dbref, `/${title}`)).then((snapshot) => {
-            if (snapshot.exists()) {
-            const data = snapshot.val();
-            const section = document.getElementById("news-article");
-            console.log(data);
-            console.log(data.Content);
-    
-    // HTML elements to display the data
-            const articleContainer = document.getElementById('news-article');
+        const articleContainer = document.getElementById('news-article');
+
+        if (!title) {
             articleContainer.innerHTML = `
-            <small>${data.Datetime}</small><br>
-            <img src="${data.ImgUrl}" alt=".">
-            <h1 >${title}</h1>
-            <h2>${data.Subject}</h2>
-            <p>${data.Content}</p>
+                <div class="empty-news-state">
+                    <ion-icon name="help-circle-outline"></ion-icon>
+                    <h3>No article specified</h3>
+                    <p>Please select an article from our headlines.</p>
+                    <a href="index.html" class="btn-action btn-home" style="margin-top: 1.5rem; display: inline-flex;">
+                        <ion-icon name="arrow-back-outline"></ion-icon> Back to Headlines
+                    </a>
+                </div>
             `;
-            }
-        });
-        
-                    
+        } else {
+            document.title = `${title} - Grand-Leakage`;
 
-        </script>
+            get(child(dbref, `/${title}`)).then((snapshot) => {
+                if (snapshot.exists()) {
+                    const data = snapshot.val();
+                    const publisherDisplay = data.PublisherName || data.PublisherEmail || 'Grand-Leakage Staff';
+                    const contactDisplay = data.ContactDetail || '';
+                    const fallbackImg = 'images/back9.jpg';
+                    const imgSrc = data.ImgUrl ? data.ImgUrl : fallbackImg;
+                    const wordCount = (data.Content || '').split(/\s+/).filter(Boolean).length;
+                    const readTime = Math.max(1, Math.ceil(wordCount / 200));
 
+                    articleContainer.innerHTML = `
+                        <div class="article-meta-row">
+                            <div class="article-meta-left">
+                                <h2 class="newsSubject" style="margin-bottom: 0;">${data.Subject || 'News'}</h2>
+                                <span class="meta-pill">
+                                    <ion-icon name="calendar-outline"></ion-icon>
+                                    <small>${data.Datetime || 'Recent'}</small>
+                                </span>
+                                <span class="meta-pill">
+                                    <ion-icon name="time-outline"></ion-icon>
+                                    ${readTime} min read
+                                </span>
+                            </div>
+                        </div>
 
+                        <h1 class="article-headline">${title}</h1>
+
+                        <div class="author-box">
+                            <div class="author-avatar">
+                                <ion-icon name="person-outline"></ion-icon>
+                            </div>
+                            <div class="author-info">
+                                <h4>Reported by ${publisherDisplay}</h4>
+                                <p>${contactDisplay ? `Contact: ${contactDisplay}` : 'Verified Contributor • Grand-Leakage News Bureau'}</p>
+                            </div>
+                        </div>
+
+                        <div class="article-hero-img-wrap">
+                            <img src="${imgSrc}" class="article-hero-img" alt="${title}" onerror="this.onerror=null; this.src='images/back9.jpg';">
+                        </div>
+
+                        <div class="article-body-text">
+                            <p>${data.Content || ''}</p>
+                        </div>
+
+                        <div class="article-footer-actions">
+                            <a href="index.html" class="btn-action btn-home">
+                                <ion-icon name="arrow-back-outline"></ion-icon> Back to All News
+                            </a>
+                            <button type="button" class="btn-action btn-copy-link" onclick="copyArticleLink()">
+                                <ion-icon name="share-social-outline"></ion-icon> Share Article
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    articleContainer.innerHTML = `
+                        <div class="empty-news-state">
+                            <ion-icon name="alert-circle-outline"></ion-icon>
+                            <h3>Article Not Found</h3>
+                            <p>The story "${title}" could not be located in our database.</p>
+                            <a href="index.html" class="btn-action btn-home" style="margin-top: 1.5rem; display: inline-flex;">
+                                <ion-icon name="arrow-back-outline"></ion-icon> Return to Home
+                            </a>
+                        </div>
+                    `;
+                }
+            }).catch((error) => {
+                console.error("Firebase error:", error);
+                articleContainer.innerHTML = `
+                    <div class="empty-news-state">
+                        <ion-icon name="cloud-offline-outline"></ion-icon>
+                        <h3>Connection Error</h3>
+                        <p>Failed to retrieve story. Please check your internet connection.</p>
+                        <a href="index.html" class="btn-action btn-home" style="margin-top: 1.5rem; display: inline-flex;">
+                            <ion-icon name="arrow-back-outline"></ion-icon> Return to Home
+                        </a>
+                    </div>
+                `;
+            });
+        }
+
+        window.copyArticleLink = function () {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                const toast = document.getElementById('toastCopied');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            }).catch(() => {
+                alert("URL copied: " + window.location.href);
+            });
+        };
+    </script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </body>
+
 </html>

@@ -9,265 +9,330 @@
     <title>Terms & Conditions - Grand-Leakage</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        .terms-layout {
+            max-width: 960px;
+            margin: 2.5rem auto;
+            padding: 0 1.25rem;
+        }
+
         .terms-container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-            margin-top: 2rem;
-            margin-bottom: 2rem;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--slate-200);
         }
 
         .terms-header {
             text-align: center;
-            margin-bottom: 3rem;
-            padding-bottom: 1.5rem;
-            border-bottom: 3px solid hsl(210, 80%, 45%);
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--slate-100);
         }
 
         .terms-header h1 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 2.5rem;
-            color: hsl(210, 15%, 20%);
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            font-weight: 800;
+            color: var(--slate-900);
             margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
         }
 
         .terms-header .last-updated {
-            color: hsl(210, 10%, 45%);
+            color: var(--slate-500);
             font-size: 0.95rem;
-            font-style: italic;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--slate-100);
+            padding: 0.35rem 0.85rem;
+            border-radius: var(--radius-full);
+            font-weight: 500;
+        }
+
+        /* Quick Navigation Pills */
+        .terms-nav-pills {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            padding: 0.75rem;
+            background: var(--slate-50);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--slate-200);
+        }
+
+        .terms-nav-pills a {
+            padding: 0.4rem 0.85rem;
+            border-radius: var(--radius-full);
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--slate-600);
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            transition: all var(--transition-fast);
+        }
+
+        .terms-nav-pills a:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+            background: var(--primary-50);
+            transform: translateY(-1px);
         }
 
         .terms-section {
             margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--slate-100);
+        }
+
+        .terms-section:last-of-type {
+            border-bottom: none;
         }
 
         .terms-section h2 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 1.75rem;
-            color: hsl(210, 80%, 45%);
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--slate-900);
             margin-bottom: 1rem;
-            padding-top: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .terms-section h2::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 22px;
+            background: var(--primary);
+            border-radius: 3px;
         }
 
         .terms-section h3 {
-            font-size: 1.3rem;
-            color: hsl(210, 15%, 30%);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--slate-800);
             margin-top: 1.5rem;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
         }
 
         .terms-section p {
             line-height: 1.8;
-            color: hsl(210, 10%, 35%);
+            color: var(--slate-600);
             margin-bottom: 1rem;
+            font-size: 1rem;
         }
 
         .terms-section ul,
         .terms-section ol {
-            margin-left: 2rem;
-            margin-bottom: 1rem;
+            margin-left: 1.5rem;
+            margin-bottom: 1.25rem;
+            color: var(--slate-600);
         }
 
         .terms-section li {
             line-height: 1.8;
-            color: hsl(210, 10%, 35%);
             margin-bottom: 0.5rem;
+            padding-left: 0.25rem;
         }
 
-        .back-home {
-            display: inline-block;
-            margin: 2rem auto;
-            padding: 1rem 2rem;
-            background: linear-gradient(135deg, hsl(210, 80%, 45%), hsl(210, 80%, 35%));
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .back-home:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        .highlight-box {
+            background: linear-gradient(135deg, var(--primary-50) 0%, rgba(6, 182, 212, 0.05) 100%);
+            border-left: 4px solid var(--primary);
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            color: var(--slate-800);
+            font-size: 0.98rem;
         }
 
         .center-button {
             text-align: center;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
         }
 
-        .highlight-box {
-            background: hsl(210, 100%, 97%);
-            border-left: 4px solid hsl(210, 80%, 45%);
-            padding: 1rem 1.5rem;
-            margin: 1.5rem 0;
-            border-radius: 4px;
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+            color: var(--white);
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
         }
 
-        @media only screen and (max-width: 768px) {
+        .back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        }
+
+        @media only screen and (max-width: 640px) {
             .terms-container {
-                padding: 1.5rem 1rem;
-                margin: 1rem;
+                padding: 1.75rem 1.25rem;
             }
 
-            .terms-header h1 {
-                font-size: 2rem;
-            }
-
-            .terms-section h2 {
-                font-size: 1.5rem;
-            }
-
-            .terms-section ul,
-            .terms-section ol {
-                margin-left: 1.25rem;
+            .terms-nav-pills {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-bottom: 0.5rem;
             }
         }
     </style>
 </head>
 
-<body>
+<body class="body">
     <header>
-        <h1 class="title">
-            <marquee><span class="highlight">Grand-Leakage</span> - News Portal.Com</marquee>
-        </h1>
-        <nav class="nav">
-            <a href="index.html"><button class="buttonLogin">Home</button></a>
-        </nav>
+        <div class="ticker-bar">
+            <span class="live-badge"><span class="live-pulse"></span>POLICY & LEGAL</span>
+            <h1 class="title">
+                <marquee scrollamount="6"><span class="highlight">Grand-Leakage</span> - Transparent Terms of Service & Privacy Protections | News Portal.Com</marquee>
+            </h1>
+        </div>
+        <div class="header-main-row">
+            <a href="index.html" class="brand-mark">
+                <div class="brand-icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+                <span>Grand<span class="highlight">-Leakage</span></span>
+            </a>
+            <nav class="nav">
+                <a href="index.html">
+                    <button class="buttonLogin">
+                        <ion-icon name="arrow-back-outline"></ion-icon>
+                        <span>Home</span>
+                    </button>
+                </a>
+                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer" title="Instagram">
+                    <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
+                </a>
+            </nav>
+        </div>
     </header>
 
-    <main>
+    <main class="terms-layout">
         <div class="terms-container">
             <div class="terms-header">
-                <h1>Terms & Conditions</h1>
-                <p class="last-updated">Last Updated: November 28, 2024</p>
+                <h1>Terms & Privacy Policy</h1>
+                <p class="last-updated">
+                    <ion-icon name="time-outline"></ion-icon>
+                    Last Updated: November 28, 2024 (Active for 2024-2026)
+                </p>
             </div>
 
-            <div class="terms-section">
+            <div class="terms-nav-pills">
+                <a href="#intro">1. Intro</a>
+                <a href="#agreement">2. User Agreement</a>
+                <a href="#content-policy">3. Content Policy</a>
+                <a href="#privacy">4. Privacy Policy</a>
+                <a href="#ip">5. Intellectual Property</a>
+                <a href="#liability">6. Liability</a>
+                <a href="#contact">7. Contact</a>
+            </div>
+
+            <div class="terms-section" id="intro">
                 <h2>1. Introduction</h2>
                 <p>Welcome to Grand-Leakage News Portal ("we," "our," or "us"). These Terms and Conditions govern your
                     access to and use of our website, mobile application, and services (collectively, the "Service"). By
                     accessing or using our Service, you agree to be bound by these Terms.</p>
 
                 <div class="highlight-box">
-                    <strong>Important:</strong> If you do not agree to these Terms, please do not use our Service.
+                    <strong>Important notice:</strong> If you do not agree to these Terms, please do not use our Service. Continued use indicates unreserved acceptance of all published terms.
                 </div>
             </div>
 
-            <div class="terms-section">
+            <div class="terms-section" id="agreement">
                 <h2>2. User Agreement</h2>
                 <h3>2.1 Eligibility</h3>
                 <p>You must be at least 13 years old to use this Service. By using the Service, you represent and
                     warrant that you meet this age requirement.</p>
 
                 <h3>2.2 Account Registration</h3>
-                <p>To access certain features, you may need to create an account. You agree to:</p>
+                <p>To access certain features (including publishing news articles), you may need to create an account. You agree to:</p>
                 <ul>
                     <li>Provide accurate, current, and complete information during registration</li>
                     <li>Maintain and update your information to keep it accurate and current</li>
-                    <li>Maintain the security of your password and account</li>
-                    <li>Accept responsibility for all activities under your account</li>
-                    <li>Notify us immediately of any unauthorized use of your account</li>
+                    <li>Maintain the security of your password and account credentials</li>
+                    <li>Accept full responsibility for all activities occurring under your account</li>
+                    <li>Notify us immediately of any unauthorized use or security breach</li>
                 </ul>
 
                 <h3>2.3 Prohibited Activities</h3>
                 <p>You agree not to:</p>
                 <ul>
-                    <li>Use the Service for any illegal purpose or in violation of any laws</li>
-                    <li>Post false, inaccurate, misleading, or defamatory content</li>
-                    <li>Violate the intellectual property rights of others</li>
-                    <li>Transmit viruses, malware, or any harmful code</li>
-                    <li>Attempt to gain unauthorized access to our systems</li>
-                    <li>Harass, abuse, or harm other users</li>
-                    <li>Engage in automated data collection without permission</li>
+                    <li>Use the Service for any illegal purpose or in violation of any applicable laws</li>
+                    <li>Post false, inaccurate, misleading, or defamatory news content</li>
+                    <li>Violate the intellectual property or publicity rights of others</li>
+                    <li>Transmit viruses, malware, trojans, or harmful code</li>
+                    <li>Attempt to gain unauthorized access to our servers or databases</li>
+                    <li>Harass, abuse, or harm other users or staff</li>
+                    <li>Engage in automated data scraping without prior written permission</li>
                 </ul>
             </div>
 
-            <div class="terms-section">
+            <div class="terms-section" id="content-policy">
                 <h2>3. Content Policy</h2>
-                <h3>3.1 Our Content</h3>
-                <p>All news articles, images, videos, and other content published by Grand-Leakage are protected by
+                <h3>3.1 Editorial Content</h3>
+                <p>All news articles, images, graphics, and other content published on Grand-Leakage are protected by
                     copyright and other intellectual property rights. We strive to provide accurate, timely, and
                     reliable news coverage.</p>
 
-                <h3>3.2 User-Generated Content</h3>
-                <p>By submitting content to our Service, you grant us a worldwide, non-exclusive, royalty-free license
-                    to use, reproduce, modify, and distribute your content in connection with the Service.</p>
+                <h3>3.2 User-Generated & Contributed Content</h3>
+                <p>By submitting or publishing content through our Service, you grant Grand-Leakage a worldwide, non-exclusive, royalty-free license
+                    to host, display, reproduce, modify, and distribute your content across our platform.</p>
 
                 <h3>3.3 Content Accuracy</h3>
-                <p>While we make every effort to ensure accuracy, we do not guarantee that all content is accurate,
-                    complete, or up-to-date. News is provided on an "as is" basis.</p>
+                <p>While our team makes every reasonable effort to ensure factual integrity, news is provided on an "as is" and "as available" basis.</p>
             </div>
 
             <div class="terms-section" id="privacy">
                 <h2>4. Privacy Policy</h2>
                 <h3>4.1 Information Collection</h3>
-                <p>We collect the following types of information:</p>
+                <p>We collect the following categories of information to operate our portal efficiently:</p>
                 <ul>
-                    <li><strong>Personal Information:</strong> Email address, password (encrypted), and any information
-                        you provide during registration</li>
-                    <li><strong>Usage Data:</strong> Pages viewed, time spent on site, browser type, device information,
-                        and IP address</li>
-                    <li><strong>Cookies:</strong> We use cookies and similar technologies to enhance user experience
-                    </li>
+                    <li><strong>Personal Information:</strong> Email address, encrypted authentication tokens, and any details you provide during registration or publishing</li>
+                    <li><strong>Usage Data:</strong> Viewed pages, referring URLs, browser version, device specifications, and IP address</li>
+                    <li><strong>Cookies & Local Storage:</strong> Technologies to maintain session state and preferences</li>
                 </ul>
 
                 <h3>4.2 How We Use Your Information</h3>
-                <p>Your information is used to:</p>
+                <p>Your information is used solely to:</p>
                 <ul>
-                    <li>Provide and maintain our Service</li>
-                    <li>Personalize your experience</li>
-                    <li>Send you news updates and notifications (if opted in)</li>
-                    <li>Improve our Service and develop new features</li>
-                    <li>Detect and prevent fraud and abuse</li>
-                    <li>Comply with legal obligations</li>
+                    <li>Provide, maintain, and secure the Grand-Leakage Service</li>
+                    <li>Personalize user experience and remember preferences</li>
+                    <li>Deliver news dispatches and editorial alerts</li>
+                    <li>Detect and thwart spam, fraud, and unauthorized submissions</li>
+                    <li>Comply with statutory and regulatory mandates</li>
                 </ul>
 
-                <h3>4.3 Data Security</h3>
-                <p>We implement industry-standard security measures to protect your personal information. However, no
-                    method of transmission over the Internet is 100% secure, and we cannot guarantee absolute security.
-                </p>
+                <h3>4.3 Data Security & Firebase Authentication</h3>
+                <p>Our Service utilizes Google Firebase for industry-standard authentication and real-time database management. Data transmission is encrypted via TLS/SSL.</p>
 
-                <h3>4.4 Third-Party Services</h3>
-                <p>Our Service uses Firebase (Google) for authentication and data storage. Please review Google's
-                    Privacy Policy for information on how they handle your data.</p>
-
-                <h3>4.5 Your Rights</h3>
-                <p>You have the right to:</p>
+                <h3>4.4 Your Rights</h3>
+                <p>You retain the right to:</p>
                 <ul>
-                    <li>Access your personal information</li>
-                    <li>Correct inaccurate information</li>
-                    <li>Request deletion of your account and data</li>
-                    <li>Opt-out of marketing communications</li>
-                    <li>Export your data</li>
+                    <li>Review and verify your registered credentials</li>
+                    <li>Request rectification of inaccurate account details</li>
+                    <li>Request closure of your account and deletion of contributed drafts</li>
                 </ul>
             </div>
 
-            <div class="terms-section">
+            <div class="terms-section" id="ip">
                 <h2>5. Intellectual Property Rights</h2>
-                <p>The Service and its original content, features, and functionality are owned by Grand-Leakage and are
-                    protected by international copyright, trademark, patent, trade secret, and other intellectual
-                    property laws.</p>
-
-                <p>You may not copy, modify, distribute, sell, or lease any part of our Service without our express
-                    written permission.</p>
+                <p>The Service, branding, logos, visual style, and original editorial materials are owned exclusively by Grand-Leakage and are
+                    protected by international copyright, trademark, and trade secret provisions.</p>
+                <p>You may not copy, reproduce, scrape, resell, or exploit any component of our portal without our express written consent.</p>
             </div>
 
-            <div class="terms-section">
+            <div class="terms-section" id="liability">
                 <h2>6. Limitation of Liability</h2>
-                <p>To the maximum extent permitted by law, Grand-Leakage shall not be liable for any indirect,
-                    incidental, special, consequential, or punitive damages, including loss of profits, data, or use,
-                    arising from:</p>
-                <ul>
-                    <li>Your use or inability to use the Service</li>
-                    <li>Any unauthorized access to or use of our servers</li>
-                    <li>Any interruption or cessation of the Service</li>
-                    <li>Any bugs, viruses, or harmful code transmitted through the Service</li>
-                    <li>Any errors or omissions in content</li>
-                </ul>
+                <p>To the maximum extent permissible by law, Grand-Leakage and its contributors shall not be held liable for any indirect,
+                    incidental, consequential, or punitive damages arising from the use or inability to use the Service.</p>
             </div>
 
             <div class="terms-section">
@@ -278,48 +343,48 @@
             </div>
 
             <div class="terms-section">
-                <h2>8. Modifications to Service</h2>
-                <p>We reserve the right to modify, suspend, or discontinue the Service at any time without notice. We
-                    will not be liable to you or any third party for any modification, suspension, or discontinuation of
-                    the Service.</p>
+                <h2>8. Modifications to Service & Terms</h2>
+                <p>We reserve the right to revise or update these terms at our sole discretion. Material modifications will be indicated by updating the "Last Updated" timestamp.</p>
             </div>
 
-            <div class="terms-section">
-                <h2>9. Changes to Terms</h2>
-                <p>We may update these Terms from time to time. We will notify you of any changes by posting the new
-                    Terms on this page and updating the "Last Updated" date. Your continued use of the Service after
-                    changes constitutes acceptance of the new Terms.</p>
-            </div>
-
-            <div class="terms-section">
-                <h2>10. Governing Law</h2>
-                <p>These Terms shall be governed by and construed in accordance with the laws of India, without regard
-                    to its conflict of law provisions.</p>
-            </div>
-
-            <div class="terms-section">
-                <h2>11. Contact Information</h2>
-                <p>If you have any questions about these Terms or our Privacy Policy, please contact us:</p>
+            <div class="terms-section" id="contact">
+                <h2>9. Contact Information</h2>
+                <p>If you have any questions or concerns regarding our Terms or Privacy guidelines, our editorial team is available:</p>
                 <div class="highlight-box">
                     <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> support@grand-leakage.com</p>
                     <p style="margin-bottom: 0.5rem;"><strong>Instagram:</strong> <a
-                            href="https://www.instagram.com/haris984290"
-                            style="color: hsl(210, 80%, 45%);">@haris984290</a></p>
-                    <p style="margin-bottom: 0;"><strong>Website:</strong> Grand-Leakage News Portal</p>
+                            href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer"
+                            style="color: var(--primary); font-weight: 600;">@haris984290</a></p>
+                    <p style="margin-bottom: 0;"><strong>Desk:</strong> Grand-Leakage News Portal Editorial Bureau</p>
                 </div>
             </div>
 
             <div class="center-button">
-                <a href="index.html" class="back-home">← Back to Home</a>
+                <a href="index.html" class="back-home">
+                    <ion-icon name="arrow-back-outline"></ion-icon>
+                    <span>Back to Home</span>
+                </a>
             </div>
         </div>
     </main>
 
     <footer>
-        <a href="https://www.instagram.com/haris984290">
-            <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
-        </a>
-        <p><span class="highlight">&copy; 2024 Grand-Leakage News Portal.</span> All rights reserved.</p>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand-icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+                <span>Grand<span class="highlight">-Leakage</span> News Portal</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="terms.html">Terms & Conditions</a>
+                <a href="terms.html#privacy">Privacy Policy</a>
+                <a href="upload.html">Publish Article</a>
+                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <p class="footer-copyright">
+                <span class="highlight">&copy; 2024-2026 Grand-Leakage News Portal.</span> All rights reserved.
+            </p>
+        </div>
     </footer>
 
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>

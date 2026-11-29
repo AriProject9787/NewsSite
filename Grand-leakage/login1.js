@@ -1,39 +1,56 @@
-const btnpopup=document.querySelector(".buttonLogin");
-// close icon for pop up window
-const closeIcon=document.querySelector(".closeIcon");
-//logi,register link swith
-const loginlink=document.querySelector(".loginlink");
-const registerlink=document.querySelector(".registerlink");
-//login,register chat base plase wrapper
-const wrapper=document.querySelector(".wrapper");
-const cover=document.getElementById("cover");
-const main=document.getElementById("main");
-cover.classList.add("hide");
+const btnpopup = document.querySelector(".buttonLogin");
+const closeIcon = document.querySelector(".closeIcon");
+const loginlink = document.querySelector(".loginlink");
+const registerlink = document.querySelector(".registerlink");
+const wrapper = document.querySelector(".wrapper");
+const cover = document.getElementById("cover");
+const main = document.getElementById("main");
 
+if (cover) {
+    cover.classList.add("hide");
+}
 
-//login register popup place
-//register link onclick event switch between login page to register page
-registerlink.addEventListener('click',()=>{
-    wrapper.classList.add('active');
-    
-});
-//login link onclick event switch between register page to login page
-loginlink.addEventListener('click',()=>{
-    wrapper.classList.remove('active');
-    
-});
-//login button onclick show popup window
-btnpopup.addEventListener('click',()=>{
-    cover.classList.add('show');
-    cover.classList.remove('hide');
-    main.classList.add("hide");
-    wrapper.classList.add('active-popup');
-    
-});
-//close icon onclick remove popup window
-closeIcon.addEventListener('click',()=>{
-    wrapper.classList.remove('active-popup');
-    window.location.reload();
-    
-});
+// Switch between Login and Register views
+if (registerlink && wrapper) {
+    registerlink.addEventListener('click', (e) => {
+        e.preventDefault();
+        wrapper.classList.add('active');
+    });
+}
 
+if (loginlink && wrapper) {
+    loginlink.addEventListener('click', (e) => {
+        e.preventDefault();
+        wrapper.classList.remove('active');
+    });
+}
+
+// Show popup modal on Login button click
+if (btnpopup && cover && main && wrapper) {
+    btnpopup.addEventListener('click', () => {
+        cover.classList.add('show');
+        cover.classList.remove('hide');
+        main.classList.add("hide");
+        wrapper.classList.add('active-popup');
+    });
+}
+
+// Close popup modal on close icon click
+if (closeIcon && wrapper) {
+    closeIcon.addEventListener('click', () => {
+        wrapper.classList.remove('active-popup');
+        window.location.reload();
+    });
+}
+
+// Click outside modal to close
+if (cover && wrapper && main) {
+    cover.addEventListener('click', (e) => {
+        if (e.target === cover) {
+            wrapper.classList.remove('active-popup');
+            cover.classList.remove('show');
+            cover.classList.add('hide');
+            main.classList.remove('hide');
+        }
+    });
+}
