@@ -473,12 +473,23 @@
 </head>
 
 <body class="body">
-    <!-- Security Auth Guard: Verifies login before revealing publisher studio -->
+    <!-- Security Auth Guard: Verifies login & admin approval before revealing publisher studio -->
     <div id="authGuardOverlay" class="auth-guard-overlay">
-        <div class="auth-guard-card">
-            <div class="auth-guard-spinner"></div>
-            <h3>Verifying Access Authorization</h3>
-            <p>Checking your publisher credentials. Unauthenticated requests will be redirected to login...</p>
+        <div class="auth-guard-card" id="authGuardCard">
+            <div class="auth-guard-spinner" id="authGuardSpinner"></div>
+            <h3 id="authGuardTitle">Verifying Access Authorization</h3>
+            <p id="authGuardDesc">Checking your publisher credentials and admin approval status...</p>
+            <div id="authGuardActions"
+                style="display: none; margin-top: 1.5rem; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                <a href="index.html" class="btn-back"
+                    style="text-decoration: none; flex: none; padding: 0 1.25rem; height: 44px;">
+                    <ion-icon name="arrow-back-outline"></ion-icon> Back to Home
+                </a>
+                <button type="button" class="btn-logout" onclick="logout()"
+                    style="height: 44px; background: var(--danger); color: white; border-color: var(--danger);">
+                    <ion-icon name="log-out-outline"></ion-icon> Logout
+                </button>
+            </div>
         </div>
     </div>
 
@@ -486,7 +497,8 @@
         <div class="ticker-bar">
             <span class="live-badge"><span class="live-pulse"></span>EDITORIAL CMS</span>
             <h1 class="title">
-                <marquee scrollamount="6"><span class="highlight">Grand-Leakage</span> - Publishing Studio | News Dispatcher.Com</marquee>
+                <marquee scrollamount="6"><span class="highlight">Grand-Leakage</span> - Publishing Studio | News
+                    Dispatcher.Com</marquee>
             </h1>
         </div>
         <div class="header-main-row">
@@ -523,7 +535,8 @@
                 <!-- Verified Publisher Session Info -->
                 <div class="auth-status-banner" id="authStatusBanner">
                     <div class="auth-status-left">
-                        <ion-icon name="shield-checkmark-outline" style="font-size: 1.3rem; color: var(--accent);"></ion-icon>
+                        <ion-icon name="shield-checkmark-outline"
+                            style="font-size: 1.3rem; color: var(--accent);"></ion-icon>
                         <span>Authenticated as: <strong id="currentUserEmail">checking...</strong></span>
                     </div>
                     <span class="auth-verified-badge">Authorized Publisher</span>
@@ -550,7 +563,8 @@
                         <label for="title">
                             Article Title <span class="required-star">*</span>
                         </label>
-                        <input type="text" id="title" name="title" placeholder="e.g. Revolutionary Clean Energy Breakthrough Announced" required>
+                        <input type="text" id="title" name="title"
+                            placeholder="e.g. Revolutionary Clean Energy Breakthrough Announced" required>
                     </div>
 
                     <div class="form-group">
@@ -582,7 +596,9 @@
                         <label for="content">
                             Story Content <span class="required-star">*</span>
                         </label>
-                        <textarea id="content" name="content" placeholder="Provide full details, sources, quotes, and background..." required maxlength="2000"></textarea>
+                        <textarea id="content" name="content"
+                            placeholder="Provide full details, sources, quotes, and background..." required
+                            maxlength="2000"></textarea>
                         <div class="char-counter-bar">
                             <span>Markdown & line breaks supported</span>
                             <span class="char-count" id="charCount">0 / 2000</span>
@@ -597,8 +613,10 @@
 
                     <div class="form-group">
                         <label for="imgurl">Image URL (Optional)</label>
-                        <input type="text" id="imgurl" name="imgurl" placeholder="https://images.unsplash.com/... or hosted JPG/PNG">
-                        <small style="color: var(--slate-500); font-size: 0.85rem; display: block; margin-top: 0.35rem;">
+                        <input type="text" id="imgurl" name="imgurl"
+                            placeholder="https://images.unsplash.com/... or hosted JPG/PNG">
+                        <small
+                            style="color: var(--slate-500); font-size: 0.85rem; display: block; margin-top: 0.35rem;">
                             Direct web link to high-resolution cover image
                         </small>
                     </div>
@@ -635,16 +653,20 @@
 
                     <div class="form-group">
                         <label for="publisherName">Publisher / Author Name (Optional)</label>
-                        <input type="text" id="publisherName" name="publisherName" placeholder="e.g. Jane Doe or Global Bureau">
-                        <small style="color: var(--slate-500); font-size: 0.85rem; display: block; margin-top: 0.35rem;">
+                        <input type="text" id="publisherName" name="publisherName"
+                            placeholder="e.g. Jane Doe or Global Bureau">
+                        <small
+                            style="color: var(--slate-500); font-size: 0.85rem; display: block; margin-top: 0.35rem;">
                             If left blank, your verified account email will be displayed
                         </small>
                     </div>
 
                     <div class="form-group">
                         <label for="contactDetail">Contact Detail (Optional)</label>
-                        <input type="text" id="contactDetail" name="contactDetail" placeholder="e.g. editor@news.org or @twitter_handle">
-                        <small style="color: var(--slate-500); font-size: 0.85rem; display: block; margin-top: 0.35rem;">
+                        <input type="text" id="contactDetail" name="contactDetail"
+                            placeholder="e.g. editor@news.org or @twitter_handle">
+                        <small
+                            style="color: var(--slate-500); font-size: 0.85rem; display: block; margin-top: 0.35rem;">
                             Public contact handle or email for editorial queries
                         </small>
                     </div>
@@ -678,7 +700,15 @@
                 <a href="index.html">Home</a>
                 <a href="terms.html">Terms & Conditions</a>
                 <a href="terms.html#privacy">Privacy Policy</a>
-                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="mailto:amv.support123@gmail.com">Contact: amv.support123@gmail.com</a>
+                <a href="https://www.instagram.com/hack_tech_tamil/" target="_blank"
+                    rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div>
+                <a href="admin.html" class="btn-admin-footer">
+                    <ion-icon name="shield-checkmark-outline"></ion-icon>
+                    <span>Admin Login</span>
+                </a>
             </div>
             <p class="footer-copyright">
                 <span class="highlight">&copy; 2024-2026 Grand-Leakage News Portal.</span> All rights reserved.
@@ -690,46 +720,106 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
         import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
         import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirebaseConfig, ADMIN_UID } from "./firebase-config.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAGYH0CeVCQDESjcJdvikoKmeOyhLCYoyk",
-            authDomain: "grand-lekage-web.firebaseapp.com",
-            projectId: "grand-lekage-web",
-            storageBucket: "grand-lekage-web.appspot.com",
-            messagingSenderId: "185245033432",
-            appId: "1:185245033432:web:258e597d6b2b7ad46f48ad",
-            measurementId: "G-B4GCWFR374"
-        };
+        const firebaseConfig = await getFirebaseConfig();
 
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
         const db = getDatabase(app);
+        const firestore = getFirestore(app);
         const auth = getAuth();
 
         const authGuardOverlay = document.getElementById('authGuardOverlay');
+        const authGuardSpinner = document.getElementById('authGuardSpinner');
+        const authGuardTitle = document.getElementById('authGuardTitle');
+        const authGuardDesc = document.getElementById('authGuardDesc');
+        const authGuardActions = document.getElementById('authGuardActions');
         const currentUserEmail = document.getElementById('currentUserEmail');
         let verifiedUser = null;
+        let isAuthorizedPublisher = false;
 
-        // Security check: only authenticated users can access the publishing studio
-        onAuthStateChanged(auth, (user) => {
+        function showGuardNotice(title, desc) {
+            if (authGuardSpinner) authGuardSpinner.style.display = 'none';
+            if (authGuardTitle) authGuardTitle.textContent = title;
+            if (authGuardDesc) authGuardDesc.textContent = desc;
+            if (authGuardActions) authGuardActions.style.display = 'flex';
+        }
+
+        // Security check: only authenticated & admin-approved Publishers (or Admin) can access the publishing studio
+        onAuthStateChanged(auth, async (user) => {
             if (!user) {
                 console.warn("Unauthorized access attempt. Redirecting to login...");
-                // Redirect unauthenticated visitor to index.html with login prompt
                 window.location.replace("index.html?login=required");
-            } else {
-                verifiedUser = user;
-                if (currentUserEmail) {
-                    currentUserEmail.textContent = user.email || 'Verified User';
-                }
-                // Dismiss the overlay and grant access
+                return;
+            }
+
+            verifiedUser = user;
+            if (user.uid === ADMIN_UID) {
+                isAuthorizedPublisher = true;
+                if (currentUserEmail) currentUserEmail.textContent = `${user.email} (Admin)`;
                 if (authGuardOverlay) {
                     authGuardOverlay.style.opacity = '0';
                     authGuardOverlay.style.visibility = 'hidden';
-                    setTimeout(() => {
-                        authGuardOverlay.style.display = 'none';
-                    }, 300);
+                    setTimeout(() => { authGuardOverlay.style.display = 'none'; }, 300);
                 }
+                return;
+            }
+
+            try {
+                const userDoc = await getDoc(doc(firestore, "users", user.uid));
+                if (!userDoc.exists()) {
+                    isAuthorizedPublisher = false;
+                    showGuardNotice(
+                        "Publisher Account Required",
+                        "Your account does not have a Publisher profile. Please register as a Publisher with Aadhar ID proof."
+                    );
+                    return;
+                }
+
+                const data = userDoc.data();
+                if (data.role !== 'publisher') {
+                    isAuthorizedPublisher = false;
+                    showGuardNotice(
+                        "Reader Account Restricted",
+                        "Only approved Publisher accounts can publish news articles. Standard User accounts are for reading only."
+                    );
+                    return;
+                }
+
+                if (data.status === 'approved') {
+                    isAuthorizedPublisher = true;
+                    if (currentUserEmail) {
+                        currentUserEmail.textContent = user.email || 'Verified Publisher';
+                    }
+                    if (authGuardOverlay) {
+                        authGuardOverlay.style.opacity = '0';
+                        authGuardOverlay.style.visibility = 'hidden';
+                        setTimeout(() => { authGuardOverlay.style.display = 'none'; }, 300);
+                    }
+                } else if (data.status === 'rejected') {
+                    isAuthorizedPublisher = false;
+                    const reasonText = data.rejectionReason ? ` Reason: "${data.rejectionReason}".` : '';
+                    showGuardNotice(
+                        "Application Rejected",
+                        `Your Publisher application was rejected by the Admin.${reasonText} Contact amv.support123@gmail.com for assistance.`
+                    );
+                } else {
+                    isAuthorizedPublisher = false;
+                    showGuardNotice(
+                        "Pending Admin Approval",
+                        "Your Publisher account and Aadhar ID proof are currently under review. You will be able to publish articles once approved by the Admin."
+                    );
+                }
+            } catch (err) {
+                console.error("Authorization check failed:", err);
+                isAuthorizedPublisher = false;
+                showGuardNotice(
+                    "Verification Error",
+                    "Unable to verify your publisher approval status. Please try again later."
+                );
             }
         });
 
@@ -841,10 +931,10 @@
         form.onsubmit = (e) => {
             e.preventDefault();
 
-            // STRICT SECURITY ENFORCEMENT: Verify active authenticated session
+            // STRICT SECURITY ENFORCEMENT: Verify active authenticated & approved session
             const currentUser = auth.currentUser;
-            if (!currentUser) {
-                if (errorText) errorText.textContent = '🔒 Access Denied: You must be logged in to publish an article.';
+            if (!currentUser || !isAuthorizedPublisher) {
+                if (errorText) errorText.textContent = '🔒 Access Denied: Only Admin-approved Publishers can publish articles.';
                 errorMessage.classList.add('show');
                 setTimeout(() => {
                     window.location.replace("index.html?login=required");

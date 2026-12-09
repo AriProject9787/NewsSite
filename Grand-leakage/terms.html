@@ -208,7 +208,7 @@
                         <span>Home</span>
                     </button>
                 </a>
-                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer" title="Instagram">
+                <a href="https://www.instagram.com/hack_tech_tamil/" target="_blank" rel="noopener noreferrer" title="Instagram">
                     <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
                 </a>
             </nav>
@@ -218,21 +218,21 @@
     <main class="terms-layout">
         <div class="terms-container">
             <div class="terms-header">
-                <h1>Terms & Privacy Policy</h1>
+                <h1>Terms &amp; Privacy Policy</h1>
                 <p class="last-updated">
                     <ion-icon name="time-outline"></ion-icon>
-                    Last Updated: November 28, 2024 (Active for 2024-2026)
+                    Last Updated: December 9, 2026 (Users &amp; Publishers)
                 </p>
             </div>
 
             <div class="terms-nav-pills">
                 <a href="#intro">1. Intro</a>
-                <a href="#agreement">2. User Agreement</a>
+                <a href="#agreement">2. Users &amp; Publishers</a>
                 <a href="#content-policy">3. Content Policy</a>
                 <a href="#privacy">4. Privacy Policy</a>
                 <a href="#ip">5. Intellectual Property</a>
                 <a href="#liability">6. Liability</a>
-                <a href="#contact">7. Contact</a>
+                <a href="#contact">9. Contact</a>
             </div>
 
             <div class="terms-section" id="intro">
@@ -247,31 +247,32 @@
             </div>
 
             <div class="terms-section" id="agreement">
-                <h2>2. User Agreement</h2>
+                <h2>2. User &amp; Publisher Agreement</h2>
                 <h3>2.1 Eligibility</h3>
-                <p>You must be at least 13 years old to use this Service. By using the Service, you represent and
-                    warrant that you meet this age requirement.</p>
+                <p>You must be at least 13 years old to register as a Reader User and at least 18 years old to apply as a News Publisher. By creating an account and checking the Terms &amp; Privacy acceptance box, you agree to these terms.</p>
 
-                <h3>2.2 Account Registration</h3>
-                <p>To access certain features (including publishing news articles), you may need to create an account. You agree to:</p>
+                <h3>2.2 Standard User (Reader) Accounts</h3>
+                <p>Standard Users may create an account to browse and read published news articles. Standard User accounts do not have permission to publish articles on the portal.</p>
+
+                <h3>2.3 Publisher Accounts &amp; Aadhar Verification</h3>
+                <p>Individuals or media organizations applying for a <strong>Publisher</strong> account must:</p>
                 <ul>
-                    <li>Provide accurate, current, and complete information during registration</li>
-                    <li>Maintain and update your information to keep it accurate and current</li>
-                    <li>Maintain the security of your password and account credentials</li>
-                    <li>Accept full responsibility for all activities occurring under your account</li>
-                    <li>Notify us immediately of any unauthorized use or security breach</li>
+                    <li>Submit a valid <strong>Aadhar ID Proof image</strong> during registration for identity verification.</li>
+                    <li>Wait for <strong>Administrator review and approval</strong> before gaining access to the publishing studio (<code>upload.html</code>).</li>
+                    <li>Acknowledge that unapproved or rejected Publisher accounts may still log in to read news, but cannot publish articles.</li>
+                    <li>If an application is rejected, the Administrator will record a rejection reason visible to the applicant.</li>
+                    <li>Publish only verified, lawful, and accurate news; the Administrator reserves the right to delete any article or revoke Publisher status at any time.</li>
                 </ul>
 
-                <h3>2.3 Prohibited Activities</h3>
-                <p>You agree not to:</p>
+                <h3>2.4 Account Security &amp; Prohibited Activities</h3>
+                <p>Both Users and Publishers agree not to:</p>
                 <ul>
-                    <li>Use the Service for any illegal purpose or in violation of any applicable laws</li>
-                    <li>Post false, inaccurate, misleading, or defamatory news content</li>
-                    <li>Violate the intellectual property or publicity rights of others</li>
-                    <li>Transmit viruses, malware, trojans, or harmful code</li>
-                    <li>Attempt to gain unauthorized access to our servers or databases</li>
-                    <li>Harass, abuse, or harm other users or staff</li>
-                    <li>Engage in automated data scraping without prior written permission</li>
+                    <li>Use the Service for any illegal purpose or in violation of applicable laws</li>
+                    <li>Upload fake, tampered, or third-party Aadhar documents</li>
+                    <li>Post false, inaccurate, misleading, hate-speech, or defamatory news content</li>
+                    <li>Violate the intellectual property or privacy rights of others</li>
+                    <li>Transmit malware or attempt unauthorized access to our Firebase databases</li>
+                    <li>Engage in automated scraping without prior written permission</li>
                 </ul>
             </div>
 
@@ -292,33 +293,32 @@
 
             <div class="terms-section" id="privacy">
                 <h2>4. Privacy Policy</h2>
-                <h3>4.1 Information Collection</h3>
-                <p>We collect the following categories of information to operate our portal efficiently:</p>
+                <h3>4.1 Information Collection (Users &amp; Publishers)</h3>
+                <p>We collect the following categories of information to operate our portal securely:</p>
                 <ul>
-                    <li><strong>Personal Information:</strong> Email address, encrypted authentication tokens, and any details you provide during registration or publishing</li>
-                    <li><strong>Usage Data:</strong> Viewed pages, referring URLs, browser version, device specifications, and IP address</li>
-                    <li><strong>Cookies & Local Storage:</strong> Technologies to maintain session state and preferences</li>
+                    <li><strong>For All Accounts (Users &amp; Publishers):</strong> Email address, encrypted authentication credentials, account role, and registration timestamp.</li>
+                    <li><strong>For Publisher Accounts Only:</strong> Full name or media house name, and your <strong>Aadhar ID Proof image</strong> (compressed and stored as Base64 in Google Cloud Firestore solely for Admin identity verification).</li>
+                    <li><strong>Usage Data:</strong> Viewed pages, browser version, device specifications, and standard Firebase Analytics telemetry.</li>
                 </ul>
 
                 <h3>4.2 How We Use Your Information</h3>
                 <p>Your information is used solely to:</p>
                 <ul>
-                    <li>Provide, maintain, and secure the Grand-Leakage Service</li>
-                    <li>Personalize user experience and remember preferences</li>
-                    <li>Deliver news dispatches and editorial alerts</li>
-                    <li>Detect and thwart spam, fraud, and unauthorized submissions</li>
+                    <li>Authenticate Users and Publishers via Firebase Authentication</li>
+                    <li>Verify Publisher identity via Admin review of submitted Aadhar ID proof</li>
+                    <li>Display publisher attribution on approved news articles</li>
+                    <li>Moderate content, prevent fraud, and remove policy-violating articles</li>
                     <li>Comply with statutory and regulatory mandates</li>
                 </ul>
 
-                <h3>4.3 Data Security & Firebase Authentication</h3>
-                <p>Our Service utilizes Google Firebase for industry-standard authentication and real-time database management. Data transmission is encrypted via TLS/SSL.</p>
+                <h3>4.3 Data Security &amp; Access Control</h3>
+                <p>Our Service utilizes Google Firebase (Authentication, Cloud Firestore, and Realtime Database) with TLS/SSL encryption in transit. Publisher Aadhar Base64 documents are restricted to the account owner and the designated Portal Administrator.</p>
 
                 <h3>4.4 Your Rights</h3>
-                <p>You retain the right to:</p>
+                <p>Both Users and Publishers retain the right to:</p>
                 <ul>
-                    <li>Review and verify your registered credentials</li>
-                    <li>Request rectification of inaccurate account details</li>
-                    <li>Request closure of your account and deletion of contributed drafts</li>
+                    <li>Review your account status and any rejection feedback</li>
+                    <li>Request correction or deletion of your account and Aadhar verification record by emailing <a href="mailto:amv.support123@gmail.com" style="color: var(--primary); font-weight: 600;">amv.support123@gmail.com</a></li>
                 </ul>
             </div>
 
@@ -349,9 +349,9 @@
 
             <div class="terms-section" id="contact">
                 <h2>9. Contact Information</h2>
-                <p>If you have any questions or concerns regarding our Terms or Privacy guidelines, our editorial team is available:</p>
+                <p>If you have any questions or concerns regarding our Terms, Privacy Policy, or Publisher verification, our support team is available:</p>
                 <div class="highlight-box">
-                    <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> support@grand-leakage.com</p>
+                    <p style="margin-bottom: 0.5rem;"><strong>Email:</strong> <a href="mailto:amv.support123@gmail.com" style="color: var(--primary); font-weight: 600;">amv.support123@gmail.com</a></p>
                     <p style="margin-bottom: 0.5rem;"><strong>Instagram:</strong> <a
                             href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer"
                             style="color: var(--primary); font-weight: 600;">@haris984290</a></p>
@@ -379,7 +379,14 @@
                 <a href="terms.html">Terms & Conditions</a>
                 <a href="terms.html#privacy">Privacy Policy</a>
                 <a href="upload.html">Publish Article</a>
-                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="mailto:amv.support123@gmail.com">Contact: amv.support123@gmail.com</a>
+                <a href="https://www.instagram.com/hack_tech_tamil/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div>
+                <a href="admin.html" class="btn-admin-footer">
+                    <ion-icon name="shield-checkmark-outline"></ion-icon>
+                    <span>Admin Login</span>
+                </a>
             </div>
             <p class="footer-copyright">
                 <span class="highlight">&copy; 2024-2026 Grand-Leakage News Portal.</span> All rights reserved.

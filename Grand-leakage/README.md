@@ -1,215 +1,98 @@
 # Grand-Leakage -- News Portal
 
-Grand-Leakage is a web-based news portal for displaying news articles
-and allowing registered users to sign in and publish articles. The
-homepage uses Firebase Authentication for publisher accounts and
-Firebase Realtime Database to retrieve news content.
+Grand-Leakage is a responsive, web-based news portal built with HTML5, CSS3, ES Modules, and Firebase. It supports public news reading, role-based **User** and **Publisher** accounts with **Aadhar ID proof** verification stored as Base64 in Cloud Firestore, an **Admin Console** for publisher approval/rejection and news moderation, and client-side encrypted Firebase API key configuration.
 
 ## Features
 
--   **News feed:** Loads published articles from the Firebase Realtime
-    Database `news` node.
--   **News categories:** Filter articles by Politics, Sports,
-    Technology, Business, Entertainment, Health, Science, World, Local,
-    and Other.
--   **Pagination:** Displays up to six articles per page, with Previous
-    and Next controls.
--   **Article details:** Links each news item to `news-article.html`,
-    passing the article title as a URL query parameter.
--   **Publisher accounts:** Create an account and sign in with an email
-    address and password using Firebase Authentication.
--   **Publish access control:** The homepage directs signed-in users to
-    `upload.html` to publish; unauthenticated users are prompted to sign
-    in.
--   **Publisher information:** Displays the publisher name (or email
-    fallback) and optional contact details with each article.
--   **Responsive-ready layout:** Uses a viewport meta tag and a separate
-    stylesheet (`style.css`).
--   **Social link:** Includes an Instagram link.
+- **News Feed & Categories:** Loads published articles from Firebase Realtime Database (`news` node) with category filtering (`Politics`, `Sports`, `Technology`, `Business`, `Entertainment`, `Health`, `Science`, `World`, `Local`, `Other`) and pagination (6 articles per page).
+- **Article Reader (`news-article.html`):** Dedicated editorial reading view with reading-time estimate, author attribution, and share-link support.
+- **User & Publisher Registration (`index.html`):**
+  - **User (Reader):** Standard email/password account for reading and browsing news.
+  - **Publisher:** Requires uploading an **Aadhar ID Proof** image (compressed via HTML5 Canvas and stored as Base64 in Cloud Firestore `users/{uid}` with `status: 'pending'`).
+  - **Terms & Privacy Acceptance:** Account creation requires checking the Terms & Conditions and Privacy Policy acceptance checkbox.
+- **Approval-Gated Publishing (`upload.html`):**
+  - Unapproved or rejected publishers and standard users can still log in to browse news, but publishing is restricted to **Admin-approved Publishers** (and the Admin).
+  - Rejected publishers are shown the Admin's rejection reason.
+- **Admin Console (`admin.html`):**
+  - Accessible via the **Admin Login** button in the footer.
+  - Restricted to Admin UID `AwryoXM7KuQ7HXBuTmYtRFt3Rtt1`.
+  - **Publisher Verification:** Filterable queue (`Pending`, `Approved`, `Rejected`, `All`), Base64 Aadhar ID proof lightbox inspection, **Approve** action, and **Reject** action with a required rejection reason saved to Firestore.
+  - **News Moderation:** View and permanently **Delete** published news articles from Firebase Realtime Database.
+- **Encrypted API Key (`firebase-config.js`):** Firebase API key is encrypted with PBKDF2 (SHA-256) + AES-256-GCM and decrypted at runtime using the Web Crypto API.
+- **Responsive Design (`style.css`):** Optimized for both desktop and Android mobile viewports.
 
 ## Technology Stack
 
--   HTML5
--   CSS3
--   JavaScript (ES modules)
--   Firebase JavaScript SDK 10.7.1:
-    -   Firebase App
-    -   Firebase Authentication
-    -   Firebase Realtime Database
-    -   Firebase Analytics
--   Ionicons 7.1.0
+- HTML5, CSS3, JavaScript (ES Modules)
+- Web Crypto API (`PBKDF2` + `AES-GCM`)
+- Firebase JavaScript SDK 10.7.1:
+  - Firebase Authentication (Email/Password)
+  - Firebase Realtime Database (`news` articles)
+  - Cloud Firestore (`users` profiles, roles, approval status, rejection reasons, and Base64 Aadhar ID proofs)
+  - Firebase Analytics
+- Ionicons 7.1.0
 
-## Project Pages and Assets
+## Project Pages & Files
 
-The homepage references the following project files and paths:
+| File / Path | Purpose |
+| :--- | :--- |
+| `index.html` | Main news feed, category filter, pagination, User/Publisher login & registration modal |
+| `upload.html` | Approval-gated Publisher CMS for creating and publishing news articles |
+| `admin.html` | Admin dashboard for Aadhar verification, publisher approval/rejection, and news deletion |
+| `news-article.html` | Full article reader page (`?title=...`) |
+| `terms.html` | Terms & Conditions and Privacy Policy for both Users and Publishers |
+| `firebase-config.js` | Encrypted Firebase configuration loader & `ADMIN_UID` constant |
+| `style.css` | Responsive design system and UI styles |
+| `login1.js` | Login/Register modal open, close, and view-switch handlers |
+| `images/back9.jpg` | Fallback cover image when an article image is missing or fails to load |
 
-  -----------------------------------------------------------------------
-  File or path                        Purpose
-  ----------------------------------- -----------------------------------
-  `index.html`                        Main news feed, category filter,
-                                      pagination, and authentication
-                                      interface
+## Firebase Setup & Security Rules
 
-  `style.css`                         Main page styling
+1. Create or open your project in [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Email/Password** in **Firebase Authentication**.
+3. Enable **Realtime Database** and **Cloud Firestore**.
+4. Configure **Firestore Security Rules** so users can create/read their own profile and only Admin UID `AwryoXM7KuQ7HXBuTmYtRFt3Rtt1` can read all profiles and approve/reject publishers:
 
-  `login1.js`                         Additional login/interface behavior
-
-  `upload.html`                       Publisher page opened after
-                                      successful sign-in
-
-  `news-article.html`                 Article details page
-
-  `terms.html`                        Terms and privacy information
-
-  `images/back9.jpg`                  Fallback image used when an article
-                                      has no image or its image fails to
-                                      load
-  -----------------------------------------------------------------------
-
-Keep these files and paths consistent with the references in the HTML.
-The exact contents and behavior of the additional pages/scripts are not
-described in the supplied homepage source.
-
-## Getting Started
-
-### 1. Download or clone the project
-
-If the project is hosted in a Git repository:
-
-``` bash
-git clone <YOUR_REPOSITORY_URL>
-cd <YOUR_PROJECT_FOLDER>
+```javascript
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow read: if request.auth != null && (request.auth.uid == userId || request.auth.uid == 'AwryoXM7KuQ7HXBuTmYtRFt3Rtt1');
+      allow update, delete: if request.auth != null && request.auth.uid == 'AwryoXM7KuQ7HXBuTmYtRFt3Rtt1';
+    }
+  }
+}
 ```
 
-Alternatively, download the project files and open the project folder.
+5. Configure **Realtime Database Rules** for `news`:
 
-### 2. Configure Firebase
-
-The homepage initializes a Firebase project using a configuration object
-in its JavaScript module. To use your own Firebase project:
-
-1.  Create a project in the [Firebase
-    Console](https://console.firebase.google.com/).
-2.  Register a Web App in the Firebase project.
-3.  Copy its web app configuration into the `firebaseConfig` object in
-    `index.html`.
-4.  Enable **Email/Password** under Firebase Authentication sign-in
-    providers.
-5.  Create a **Realtime Database**.
-6.  Configure the database rules to allow only the access required by
-    your application.
-
-The supplied homepage reads articles from the Realtime Database path:
-
-``` text
-news
+```json
+{
+  "rules": {
+    "news": {
+      ".read": true,
+      "$title": {
+        ".write": "auth != null",
+        ".validate": "newData.hasChildren(['Title', 'Subject', 'Content', 'Datetime'])"
+      }
+    }
+  }
+}
 ```
 
-The homepage expects article records with fields such as:
+## Run Locally
 
-  Field              Use
-  ------------------ -----------------------------------------------
-  `Title`            Article headline
-  `Subject`          Category name used by the category filter
-  `Content`          Article summary/content shown on the homepage
-  `Datetime`         Date or time label
-  `ImgUrl`           Article image URL
-  `PublisherName`    Publisher display name
-  `PublisherEmail`   Fallback publisher identity
-  `ContactDetail`    Optional publisher contact information
+Because the site uses ES modules (`import` / `export`), serve it over HTTP rather than opening files via `file://`:
 
-The category filter compares `Subject` with the selected category, so
-use the category names shown in the homepage filter.
-
-> **Security note:** A Firebase web configuration/API key is included in
-> client-side code by design; it is not a substitute for database
-> security. Configure Firebase Authentication, Realtime Database
-> Security Rules, and any required authorization checks carefully. Do
-> not put service-account credentials or private secrets in frontend
-> files. The homepage UI checks whether a user is signed in before
-> navigating to the publishing page, but database rules must
-> independently enforce who can create, update, or delete articles.
-
-### 3. Run the website locally
-
-Because the page uses JavaScript ES modules, run it through a local
-development server rather than relying on opening the HTML file
-directly.
-
-For example, with Python installed:
-
-``` bash
+```bash
 python -m http.server 8000
 ```
 
-Then open:
+Then open `http://localhost:8000` in your browser.
 
-``` text
-http://localhost:8000
-```
+## Contact & Support
 
-Run the command from the project directory. You can also use an editor
-extension or another static local web server.
-
-## How It Works
-
-1.  The homepage initializes Firebase.
-2.  Firebase Authentication checks the current sign-in state and updates
-    the navigation controls.
-3.  The page reads the `news` node from Firebase Realtime Database.
-4.  Retrieved articles are displayed in the news feed.
-5.  Readers can filter articles by category and move between pages.
-6.  Selecting an article opens `news-article.html` with its title
-    URL-encoded in the query string.
-7.  A visitor can create an account or sign in. After successful
-    sign-in, the homepage redirects to `upload.html`.
-8.  Selecting **Publish Article** while signed out opens the login
-    prompt.
-
-## Deployment
-
-This is a static frontend and can be hosted on a static web hosting
-service. Before deployment:
-
--   Upload all referenced HTML, CSS, JavaScript, and image files while
-    preserving their folder structure.
--   Add the deployed domain to Firebase Authentication's authorized
-    domains.
--   Verify the Realtime Database URL and security rules.
--   Test registration, sign-in, sign-out, article loading, category
-    filtering, pagination, and article links on the deployed site.
--   Ensure the publishing page validates and authorizes writes on the
-    backend through Firebase security rules.
-
-## Troubleshooting
-
--   **News does not load:** Check the browser console, network
-    connection, Firebase configuration, database URL, and read
-    permissions for the `news` node.
--   **Sign-in or registration fails:** Confirm that Email/Password
-    authentication is enabled and review the Firebase error shown by the
-    page.
--   **Publishing page does not open:** Confirm that the user is signed
-    in and that `upload.html` exists at the expected path.
--   **Images are missing:** Check each `ImgUrl` and confirm that
-    `images/back9.jpg` exists as the fallback image.
--   **Article links fail:** Confirm that `news-article.html` exists and
-    can read the `title` query parameter.
-
-## Contributing
-
-1.  Fork the repository.
-2.  Create a feature branch.
-3.  Make and test your changes.
-4.  Submit a pull request with a clear description.
-
-## License
-
-No license information was included in the supplied project source. Add
-a `LICENSE` file and update this section before distributing or reusing
-the project.
-
-------------------------------------------------------------------------
-
-**Grand-Leakage News Portal** --- Stay Ahead with Real-Time Global
-Headlines & In-Depth Reporting.
+- **Email:** [amv.support123@gmail.com](mailto:amv.support123@gmail.com)
+- **Instagram:** [@hack_tech_tamil](https://www.instagram.com/hack_tech_tamil/)

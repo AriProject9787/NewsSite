@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="Admin Portal - Grand-Leakage News Portal">
+    <meta name="theme-color" content="#2563eb">
+    <title>Admin Portal - Grand-Leakage</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 1.25rem;
+            width: 100%;
+        }
+
+        /* Admin Login / Access Denied Card */
+        .admin-auth-card {
+            max-width: 460px;
+            margin: 3rem auto;
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 2.75rem 2.25rem;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--slate-200);
+            text-align: center;
+        }
+
+        .admin-shield-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.25rem;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, #06b6d4 100%);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .admin-auth-card h2 {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin-bottom: 0.4rem;
+        }
+
+        .admin-auth-card p {
+            color: var(--slate-500);
+            font-size: 0.95rem;
+            margin-bottom: 1.75rem;
+        }
+
+        /* Main Section Switcher */
+        .admin-mode-tabs {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+        }
+
+        .mode-tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--slate-200);
+            background: var(--white);
+            color: var(--slate-700);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .mode-tab-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.pending { background: #fef3c7; color: #d97706; }
+        .stat-icon.approved { background: #d1fae5; color: #059669; }
+        .stat-icon.rejected { background: #fee2e2; color: #dc2626; }
+        .stat-icon.total { background: var(--primary-50); color: var(--primary); }
+        .stat-icon.news { background: #ede9fe; color: #7c3aed; }
+
+        .stat-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .stat-info span {
+            font-size: 0.85rem;
+            color: var(--slate-500);
+            font-weight: 600;
+        }
+
+        /* Filter Tabs */
+        .admin-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+            background: var(--white);
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-xs);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--slate-200);
+            background: var(--slate-50);
+            color: var(--slate-600);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+        }
+
+        /* Publisher Requests & News Grid */
+        .publishers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .publisher-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition-normal);
+        }
+
+        .publisher-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .publisher-card-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--slate-100);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .publisher-card-header h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin: 0 0 0.2rem;
+            word-break: break-word;
+        }
+
+        .publisher-card-header small {
+            font-size: 0.82rem;
+            color: var(--slate-500);
+            display: block;
+            word-break: break-all;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+        }
+
+        .status-badge.pending { background: #fef3c7; color: #b45309; }
+        .status-badge.approved { background: #d1fae5; color: #047857; }
+        .status-badge.rejected { background: #fee2e2; color: #b91c1c; }
+
+        .aadhar-proof-section {
+            padding: 1.25rem 1.5rem;
+            background: var(--slate-50);
+            flex: 1;
+        }
+
+        .aadhar-proof-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--slate-500);
+            margin-bottom: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .aadhar-thumb-wrap {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--slate-200);
+            background: var(--white);
+            cursor: zoom-in;
+        }
+
+        .aadhar-thumb {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .aadhar-zoom-hint {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            background: rgba(15, 23, 42, 0.75);
+            color: var(--white);
+            padding: 0.25rem 0.6rem;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .publisher-meta {
+            margin-top: 0.85rem;
+            font-size: 0.82rem;
+            color: var(--slate-500);
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .rejection-reason-box {
+            margin-top: 0.75rem;
+            padding: 0.65rem 0.85rem;
+            background: #fef2f2;
+            border-left: 3px solid var(--danger);
+            border-radius: 6px;
+            font-size: 0.84rem;
+            color: #991b1b;
+        }
+
+        .publisher-actions {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--slate-100);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-approve, .btn-reject, .btn-view-news {
+            flex: 1;
+            height: 42px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+        }
+
+        .btn-approve {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-approve:hover:not(:disabled) {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-reject {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .btn-reject:hover:not(:disabled) {
+            background: #ef4444;
+            color: var(--white);
+            transform: translateY(-1px);
+        }
+
+        .btn-view-news {
+            background: var(--primary-50);
+            color: var(--primary);
+        }
+
+        .btn-view-news:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-approve:disabled, .btn-reject:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Compact 150px News Moderation Card */
+        #adminNewsList {
+            grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+        }
+
+        .admin-news-card {
+            height: 150px;
+            max-height: 150px;
+            overflow: hidden;
+            flex-direction: row;
+            align-items: stretch;
+        }
+
+        .admin-news-thumb {
+            width: 130px;
+            height: 150px;
+            object-fit: cover;
+            display: block;
+            flex-shrink: 0;
+            background: var(--slate-100);
+        }
+
+        .admin-news-body {
+            flex: 1;
+            min-width: 0;
+            padding: 0.65rem 0.9rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .admin-news-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .admin-news-title {
+            font-family: var(--font-heading);
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .admin-news-meta {
+            font-size: 0.74rem;
+            color: var(--slate-500);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 0.1rem;
+        }
+
+        .admin-news-excerpt {
+            font-size: 0.76rem;
+            color: var(--slate-600);
+            line-height: 1.25;
+            margin: 0.25rem 0 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-height: calc(1.25em * 5);
+        }
+
+        .admin-news-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.65rem 0.8rem;
+            border-left: 1px solid var(--slate-100);
+            background: var(--slate-50);
+            flex-shrink: 0;
+        }
+
+        .admin-news-actions .btn-view-news,
+        .admin-news-actions .btn-reject {
+            height: 34px;
+            padding: 0 0.75rem;
+            font-size: 0.8rem;
+            flex: none;
+            white-space: nowrap;
+        }
+
+        @media only screen and (max-width: 640px) {
+            #adminNewsList {
+                grid-template-columns: 1fr;
+            }
+            .admin-news-thumb {
+                width: 95px;
+            }
+            .admin-news-actions {
+                padding: 0.5rem;
+            }
+        }
+
+        /* Lightbox & Reject Reason Modal */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .lightbox-modal.show {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 900px;
+            max-height: 90vh;
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 0.75rem;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 82vh;
+            border-radius: var(--radius-md);
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -14px;
+            right: -14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--danger);
+            color: var(--white);
+            border: 2px solid var(--white);
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .reject-modal-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            max-width: 460px;
+            width: 100%;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--slate-200);
+        }
+
+        .reject-modal-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            color: var(--slate-900);
+            margin-bottom: 0.4rem;
+        }
+
+        .reject-modal-card p {
+            font-size: 0.9rem;
+            color: var(--slate-500);
+            margin-bottom: 1.25rem;
+        }
+
+        .reject-modal-card textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 0.85rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid var(--slate-200);
+            background: var(--slate-50);
+            font-size: 0.95rem;
+            resize: vertical;
+            margin-bottom: 1.25rem;
+        }
+
+        .reject-modal-card textarea:focus {
+            outline: none;
+            border-color: var(--danger);
+            background: var(--white);
+        }
+
+        .btn-logout {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0 1.15rem;
+            height: 40px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: var(--radius-md);
+            color: #fca5a5;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .btn-logout:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+            color: white;
+        }
+
+        @media only screen and (max-width: 640px) {
+            .publishers-grid {
+                grid-template-columns: 1fr;
+            }
+            .admin-auth-card {
+                padding: 2rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="body">
+    <header>
+        <div class="ticker-bar">
+            <span class="live-badge"><span class="live-pulse"></span>ADMIN CONTROL</span>
+            <h1 class="title">
+                <marquee scrollamount="6"><span class="highlight">Grand-Leakage</span> - Publisher Verification, Aadhar Approval &amp; News Moderation</marquee>
+            </h1>
+        </div>
+        <div class="header-main-row">
+            <a href="index.html" class="brand-mark">
+                <div class="brand-icon"><ion-icon name="shield-checkmark-outline"></ion-icon></div>
+                <span>Grand<span class="highlight">-Leakage</span> Admin</span>
+            </a>
+            <nav class="nav">
+                <a href="index.html">
+                    <button class="buttonLogin">
+                        <ion-icon name="arrow-back-outline"></ion-icon>
+                        <span>Home</span>
+                    </button>
+                </a>
+                <a href="upload.html" id="navPublishLink" style="display: none;">
+                    <button class="buttonLogin" style="background: var(--accent);">
+                        <ion-icon name="create-outline"></ion-icon>
+                        <span>Publish</span>
+                    </button>
+                </a>
+                <button class="btn-logout" id="adminLogoutBtn" onclick="adminLogout()" style="display: none;">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    <span>Logout</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <!-- State 1: Loading -->
+        <div id="adminLoadingState" class="empty-news-state">
+            <ion-icon name="sync-outline" style="animation: spin 1.2s linear infinite;"></ion-icon>
+            <h3>Checking Admin Session...</h3>
+            <p>Verifying administrator credentials</p>
+        </div>
+
+        <!-- State 2: Admin Login Form -->
+        <div id="adminLoginSection" class="admin-auth-card" style="display: none;">
+            <div class="admin-shield-icon">
+                <ion-icon name="shield-checkmark-outline"></ion-icon>
+            </div>
+            <h2>Admin Login</h2>
+            <p>Sign in with the authorized Administrator account to review publishers and manage news.</p>
+            <form id="adminLoginForm">
+                <div class="inputbox">
+                    <input type="email" id="adminEmail" placeholder=" " required>
+                    <label>Admin Email</label>
+                    <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+                </div>
+                <div class="inputbox">
+                    <input type="password" id="adminPassword" placeholder=" " required>
+                    <label>Password</label>
+                    <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+                </div>
+                <button type="submit" class="btn" id="adminLoginSubmitBtn">Sign In as Admin</button>
+            </form>
+        </div>
+
+        <!-- State 3: Access Denied (Non-Admin UID) -->
+        <div id="adminDeniedSection" class="admin-auth-card" style="display: none;">
+            <div class="admin-shield-icon" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                <ion-icon name="ban-outline"></ion-icon>
+            </div>
+            <h2>Access Denied</h2>
+            <p id="deniedMessage">This account does not have Administrator privileges.</p>
+            <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+                <a href="index.html" class="btn-back-home">
+                    <ion-icon name="home-outline"></ion-icon> Back to Home
+                </a>
+                <button type="button" class="btn" style="width: auto; padding: 0 1.25rem; background: var(--danger);" onclick="adminLogout()">
+                    <ion-icon name="log-out-outline" style="margin-right: 0.4rem;"></ion-icon> Switch Account
+                </button>
+            </div>
+        </div>
+
+        <!-- State 4: Admin Dashboard -->
+        <div id="adminDashboard" style="display: none;">
+            <div class="section-header">
+                <h2>Administrator Console</h2>
+                <div style="font-size: 0.9rem; color: var(--slate-500); font-weight: 600;">
+                    Admin UID: <code id="adminUidDisplay"></code>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon pending"><ion-icon name="hourglass-outline"></ion-icon></div>
+                    <div class="stat-info">
+                        <h3 id="statPending">0</h3>
+                        <span>Pending Approval</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon approved"><ion-icon name="checkmark-circle-outline"></ion-icon></div>
+                    <div class="stat-info">
+                        <h3 id="statApproved">0</h3>
+                        <span>Approved Publishers</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon rejected"><ion-icon name="close-circle-outline"></ion-icon></div>
+                    <div class="stat-info">
+                        <h3 id="statRejected">0</h3>
+                        <span>Rejected</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon total"><ion-icon name="people-outline"></ion-icon></div>
+                    <div class="stat-info">
+                        <h3 id="statUsers">0</h3>
+                        <span>Reader Users</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon news"><ion-icon name="newspaper-outline"></ion-icon></div>
+                    <div class="stat-info">
+                        <h3 id="statNews">0</h3>
+                        <span>Published Articles</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Switcher: Publishers vs News Management -->
+            <div class="admin-mode-tabs">
+                <button type="button" class="mode-tab-btn active" id="tabPublishersBtn" onclick="switchAdminMode('publishers')">
+                    <ion-icon name="id-card-outline"></ion-icon>
+                    <span>Publisher Verification</span>
+                </button>
+                <button type="button" class="mode-tab-btn" id="tabNewsBtn" onclick="switchAdminMode('news')">
+                    <ion-icon name="newspaper-outline"></ion-icon>
+                    <span>Manage &amp; Delete News</span>
+                </button>
+            </div>
+
+            <!-- View A: Publisher Verification -->
+            <div id="publishersView">
+                <div class="admin-toolbar">
+                    <div class="filter-tabs">
+                        <button class="tab-btn active" onclick="setFilter('pending', this)">Pending</button>
+                        <button class="tab-btn" onclick="setFilter('approved', this)">Approved</button>
+                        <button class="tab-btn" onclick="setFilter('rejected', this)">Rejected</button>
+                        <button class="tab-btn" onclick="setFilter('all', this)">All Publishers</button>
+                    </div>
+                    <button class="tab-btn" onclick="loadPublishers()" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                        <ion-icon name="refresh-outline"></ion-icon> Refresh
+                    </button>
+                </div>
+
+                <div id="publishersList" class="publishers-grid">
+                    <!-- Publisher cards rendered here -->
+                </div>
+            </div>
+
+            <!-- View B: News Management -->
+            <div id="newsView" style="display: none;">
+                <div class="admin-toolbar">
+                    <div style="font-weight: 700; color: var(--slate-800); display: flex; align-items: center; gap: 0.5rem;">
+                        <ion-icon name="trash-outline" style="color: var(--danger);"></ion-icon>
+                        <span>Published Articles Moderation</span>
+                    </div>
+                    <button class="tab-btn" onclick="loadNewsArticles()" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                        <ion-icon name="refresh-outline"></ion-icon> Refresh News
+                    </button>
+                </div>
+
+                <div id="adminNewsList" class="publishers-grid">
+                    <!-- News article moderation cards rendered here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Aadhar Fullscreen Lightbox -->
+    <div id="aadharLightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+        <div class="lightbox-content">
+            <button type="button" class="lightbox-close" onclick="closeLightbox(event, true)">
+                <ion-icon name="close-outline"></ion-icon>
+            </button>
+            <img id="lightboxImg" src="" alt="Aadhar ID Proof">
+        </div>
+    </div>
+
+    <!-- Reject Publisher Reason Modal -->
+    <div id="rejectReasonModal" class="lightbox-modal" onclick="closeRejectModal(event)">
+        <div class="reject-modal-card">
+            <h3>Reject Publisher Application</h3>
+            <p id="rejectModalTarget">Provide a clear reason for rejecting this publisher. The publisher will see this reason when signing in.</p>
+            <textarea id="rejectReasonInput" placeholder="e.g., Aadhar image is blurry or unreadable. Please re-apply with a clear photo."></textarea>
+            <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                <button type="button" class="tab-btn" onclick="closeRejectModal(event, true)" style="padding: 0.65rem 1.25rem;">Cancel</button>
+                <button type="button" class="btn-reject" id="confirmRejectBtn" onclick="confirmRejectPublisher()" style="flex: none; padding: 0 1.25rem; background: var(--danger); color: white;">
+                    <ion-icon name="close-circle-outline"></ion-icon> Confirm Reject
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="brand-icon"><ion-icon name="newspaper-outline"></ion-icon></div>
+                <span>Grand<span class="highlight">-Leakage</span> News Portal</span>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="terms.html">Terms &amp; Conditions</a>
+                <a href="terms.html#privacy">Privacy Policy</a>
+                <a href="upload.html">Publish Article</a>
+                <a href="mailto:amv.support123@gmail.com">Contact: amv.support123@gmail.com</a>
+            </div>
+            <p class="footer-copyright">
+                <span class="highlight">&copy; 2024-2026 Grand-Leakage News Portal.</span> All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, get, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+        import { getFirestore, collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirebaseConfig, ADMIN_UID } from "./firebase-config.js";
+
+        const firebaseConfig = await getFirebaseConfig();
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const firestore = getFirestore(app);
+        const auth = getAuth(app);
+
+        const loadingEl = document.getElementById('adminLoadingState');
+        const loginSection = document.getElementById('adminLoginSection');
+        const deniedSection = document.getElementById('adminDeniedSection');
+        const dashboardSection = document.getElementById('adminDashboard');
+        const logoutBtn = document.getElementById('adminLogoutBtn');
+        const navPublishLink = document.getElementById('navPublishLink');
+
+        let allPublishers = [];
+        let allNews = [];
+        let currentFilter = 'pending';
+        let pendingRejectUid = null;
+
+        onAuthStateChanged(auth, (user) => {
+            loadingEl.style.display = 'none';
+
+            if (!user) {
+                loginSection.style.display = 'block';
+                deniedSection.style.display = 'none';
+                dashboardSection.style.display = 'none';
+                logoutBtn.style.display = 'none';
+                navPublishLink.style.display = 'none';
+                return;
+            }
+
+            logoutBtn.style.display = 'inline-flex';
+
+            if (user.uid !== ADMIN_UID) {
+                loginSection.style.display = 'none';
+                deniedSection.style.display = 'block';
+                dashboardSection.style.display = 'none';
+                navPublishLink.style.display = 'none';
+                document.getElementById('deniedMessage').textContent =
+                    `Signed in as ${user.email} (UID: ${user.uid}). Only Admin UID (${ADMIN_UID}) can access this portal.`;
+                return;
+            }
+
+            // Verified Admin
+            loginSection.style.display = 'none';
+            deniedSection.style.display = 'none';
+            dashboardSection.style.display = 'block';
+            navPublishLink.style.display = 'inline-block';
+            document.getElementById('adminUidDisplay').textContent = user.uid;
+            loadPublishers();
+            loadNewsArticles();
+        });
+
+        document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            const btn = document.getElementById('adminLoginSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Verifying...';
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (err) {
+                alert('Login failed: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Sign In as Admin';
+            }
+        });
+
+        window.adminLogout = function () {
+            signOut(auth).catch((err) => console.error(err));
+        };
+
+        window.switchAdminMode = function (mode) {
+            const pubView = document.getElementById('publishersView');
+            const newsView = document.getElementById('newsView');
+            const tabPub = document.getElementById('tabPublishersBtn');
+            const tabNews = document.getElementById('tabNewsBtn');
+
+            if (mode === 'news') {
+                pubView.style.display = 'none';
+                newsView.style.display = 'block';
+                tabPub.classList.remove('active');
+                tabNews.classList.add('active');
+                loadNewsArticles();
+            } else {
+                newsView.style.display = 'none';
+                pubView.style.display = 'block';
+                tabNews.classList.remove('active');
+                tabPub.classList.add('active');
+            }
+        };
+
+        window.loadPublishers = async function () {
+            const listEl = document.getElementById('publishersList');
+            listEl.innerHTML = `
+                <div class="empty-news-state">
+                    <ion-icon name="sync-outline" style="animation: spin 1.2s linear infinite;"></ion-icon>
+                    <h3>Loading publisher requests...</h3>
+                </div>
+            `;
+
+            try {
+                const snap = await getDocs(collection(firestore, "users"));
+                const publishers = [];
+                let readerCount = 0;
+
+                snap.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (data.role === 'publisher') {
+                        publishers.push({ id: docSnap.id, ...data });
+                    } else {
+                        readerCount++;
+                    }
+                });
+
+                publishers.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+                allPublishers = publishers;
+
+                document.getElementById('statPending').textContent = publishers.filter(p => p.status === 'pending').length;
+                document.getElementById('statApproved').textContent = publishers.filter(p => p.status === 'approved').length;
+                document.getElementById('statRejected').textContent = publishers.filter(p => p.status === 'rejected').length;
+                document.getElementById('statUsers').textContent = readerCount;
+
+                renderPublishers();
+            } catch (err) {
+                console.error("Error loading publishers:", err);
+                const isPermErr = (err.code === 'permission-denied') || (err.message || '').toLowerCase().includes('permission');
+                listEl.innerHTML = `
+                    <div class="empty-news-state">
+                        <ion-icon name="alert-circle-outline" style="color: var(--danger);"></ion-icon>
+                        <h3>${isPermErr ? 'Firestore Permission Denied' : 'Failed to load Firestore records'}</h3>
+                        <p>${err.message}</p>
+                        ${isPermErr ? `<p style="margin-top: 0.75rem; font-size: 0.88rem; max-width: 600px; margin-inline: auto;">
+                            Update your <strong>Firestore Rules</strong> in Firebase Console so Admin UID (<code>${ADMIN_UID}</code>) can read &amp; update the <code>users</code> collection.
+                        </p>` : ''}
+                    </div>
+                `;
+            }
+        };
+
+        window.setFilter = function (filter, btnEl) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderPublishers();
+        };
+
+        function renderPublishers() {
+            const listEl = document.getElementById('publishersList');
+            const filtered = currentFilter === 'all'
+                ? allPublishers
+                : allPublishers.filter(p => (p.status || 'pending') === currentFilter);
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="empty-news-state">
+                        <ion-icon name="folder-open-outline"></ion-icon>
+                        <h3>No ${currentFilter === 'all' ? '' : currentFilter} publisher applications</h3>
+                        <p>Applications matching this filter will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = '';
+            filtered.forEach((pub) => {
+                const status = pub.status || 'pending';
+                const createdStr = pub.createdAt ? new Date(pub.createdAt).toLocaleString() : 'N/A';
+                const hasAadhar = pub.aadharBase64 && pub.aadharBase64.startsWith('data:image');
+
+                const card = document.createElement('div');
+                card.className = 'publisher-card';
+                card.innerHTML = `
+                    <div class="publisher-card-header">
+                        <div>
+                            <h4>${pub.fullName || 'Unnamed Publisher'}</h4>
+                            <small>${pub.email || 'No email'}</small>
+                        </div>
+                        <span class="status-badge ${status}">${status}</span>
+                    </div>
+                    <div class="aadhar-proof-section">
+                        <div class="aadhar-proof-label">
+                            <ion-icon name="id-card-outline"></ion-icon> Aadhar ID Proof (Base64)
+                        </div>
+                        ${hasAadhar ? `
+                            <div class="aadhar-thumb-wrap" onclick="openLightbox('${pub.id}')">
+                                <img src="${pub.aadharBase64}" class="aadhar-thumb" alt="Aadhar Proof">
+                                <span class="aadhar-zoom-hint">
+                                    <ion-icon name="expand-outline"></ion-icon> Inspect
+                                </span>
+                            </div>
+                        ` : `
+                            <div style="padding: 2rem; text-align: center; background: white; border-radius: 8px; border: 1px dashed var(--slate-300); color: var(--slate-400); font-size: 0.85rem;">
+                                No Aadhar image uploaded
+                            </div>
+                        `}
+                        <div class="publisher-meta">
+                            <span><strong>UID:</strong> ${pub.uid || pub.id}</span>
+                            <span><strong>Applied:</strong> ${createdStr}</span>
+                        </div>
+                        ${status === 'rejected' && pub.rejectionReason ? `
+                            <div class="rejection-reason-box">
+                                <strong>Rejection Reason:</strong> ${pub.rejectionReason}
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="publisher-actions">
+                        <button class="btn-approve" ${status === 'approved' ? 'disabled' : ''} onclick="approvePublisher('${pub.id}', this)">
+                            <ion-icon name="checkmark-outline"></ion-icon> Approve
+                        </button>
+                        <button class="btn-reject" ${status === 'rejected' ? 'disabled' : ''} onclick="openRejectModal('${pub.id}', '${(pub.email || '').replace(/'/g, "\\'")}')">
+                            <ion-icon name="close-outline"></ion-icon> Reject
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        window.approvePublisher = async function (uid, btn) {
+            if (btn) btn.disabled = true;
+            try {
+                await updateDoc(doc(firestore, "users", uid), {
+                    status: 'approved',
+                    rejectionReason: '',
+                    reviewedAt: new Date().toISOString(),
+                    reviewedBy: ADMIN_UID
+                });
+                await loadPublishers();
+            } catch (err) {
+                console.error("Failed to approve:", err);
+                alert("Failed to approve: " + err.message);
+                if (btn) btn.disabled = false;
+            }
+        };
+
+        window.openRejectModal = function (uid, email) {
+            pendingRejectUid = uid;
+            document.getElementById('rejectModalTarget').textContent =
+                `Provide a rejection reason for ${email || uid}. The publisher will see this message.`;
+            document.getElementById('rejectReasonInput').value = '';
+            document.getElementById('rejectReasonModal').classList.add('show');
+        };
+
+        window.closeRejectModal = function (e, force = false) {
+            if (force || e.target.id === 'rejectReasonModal') {
+                document.getElementById('rejectReasonModal').classList.remove('show');
+                pendingRejectUid = null;
+            }
+        };
+
+        window.confirmRejectPublisher = async function () {
+            if (!pendingRejectUid) return;
+            const reason = document.getElementById('rejectReasonInput').value.trim();
+            if (!reason) {
+                alert('Please enter a rejection reason before confirming.');
+                return;
+            }
+
+            const btn = document.getElementById('confirmRejectBtn');
+            btn.disabled = true;
+            try {
+                await updateDoc(doc(firestore, "users", pendingRejectUid), {
+                    status: 'rejected',
+                    rejectionReason: reason,
+                    reviewedAt: new Date().toISOString(),
+                    reviewedBy: ADMIN_UID
+                });
+                document.getElementById('rejectReasonModal').classList.remove('show');
+                pendingRejectUid = null;
+                await loadPublishers();
+            } catch (err) {
+                console.error("Failed to reject:", err);
+                alert("Failed to reject: " + err.message);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        /* News Articles Moderation & Deletion */
+        window.loadNewsArticles = async function () {
+            const newsListEl = document.getElementById('adminNewsList');
+            newsListEl.innerHTML = `
+                <div class="empty-news-state">
+                    <ion-icon name="sync-outline" style="animation: spin 1.2s linear infinite;"></ion-icon>
+                    <h3>Loading published articles...</h3>
+                </div>
+            `;
+
+            try {
+                const snap = await get(ref(db, 'news'));
+                const items = [];
+                if (snap.exists()) {
+                    snap.forEach((childSnap) => {
+                        items.push({ key: childSnap.key, ...childSnap.val() });
+                    });
+                }
+                allNews = items;
+                document.getElementById('statNews').textContent = items.length;
+                renderNewsList();
+            } catch (err) {
+                console.error("Error loading news:", err);
+                newsListEl.innerHTML = `
+                    <div class="empty-news-state">
+                        <ion-icon name="alert-circle-outline" style="color: var(--danger);"></ion-icon>
+                        <h3>Failed to load news articles</h3>
+                        <p>${err.message}</p>
+                    </div>
+                `;
+            }
+        };
+
+        function renderNewsList() {
+            const newsListEl = document.getElementById('adminNewsList');
+            if (allNews.length === 0) {
+                newsListEl.innerHTML = `
+                    <div class="empty-news-state">
+                        <ion-icon name="newspaper-outline"></ion-icon>
+                        <h3>No news articles published</h3>
+                        <p>Published articles will appear here for moderation.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            newsListEl.innerHTML = '';
+            allNews.forEach((article) => {
+                const imgSrc = article.ImgUrl || 'images/back9.jpg';
+                const publisher = article.PublisherName || article.PublisherEmail || 'Anonymous';
+                const encodedTitle = encodeURIComponent(article.Title || article.key);
+
+                const card = document.createElement('div');
+                card.className = 'publisher-card admin-news-card';
+                card.innerHTML = `
+                    <img src="${imgSrc}" class="admin-news-thumb" alt="Article Cover" onerror="this.onerror=null; this.src='images/back9.jpg';">
+                    <div class="admin-news-body">
+                        <div>
+                            <div class="admin-news-title-row">
+                                <h4 class="admin-news-title" title="${(article.Title || article.key).replace(/"/g, '&quot;')}">${article.Title || article.key}</h4>
+                                <span class="status-badge approved" style="font-size: 0.68rem; padding: 0.15rem 0.5rem;">${article.Subject || 'News'}</span>
+                            </div>
+                            <div class="admin-news-meta">${article.Datetime || 'Recent'} • By ${publisher}</div>
+                        </div>
+                        <p class="admin-news-excerpt">${article.Content || ''}</p>
+                    </div>
+                    <div class="admin-news-actions">
+                        <a href="news-article.html?title=${encodedTitle}" target="_blank" class="btn-view-news">
+                            <ion-icon name="eye-outline"></ion-icon> View
+                        </a>
+                        <button class="btn-reject" data-key="${encodeURIComponent(article.key)}" onclick="deleteNewsArticle(this)">
+                            <ion-icon name="trash-outline"></ion-icon> Delete
+                        </button>
+                    </div>
+                `;
+                newsListEl.appendChild(card);
+            });
+        }
+
+        window.deleteNewsArticle = async function (btn) {
+            const key = decodeURIComponent(btn.getAttribute('data-key'));
+            if (!confirm(`Are you sure you want to permanently delete the article "${key}"?`)) {
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                await remove(ref(db, 'news/' + key));
+                await loadNewsArticles();
+            } catch (err) {
+                console.error("Failed to delete article:", err);
+                alert("Failed to delete article: " + err.message);
+                btn.disabled = false;
+            }
+        };
+
+        window.openLightbox = function (pubId) {
+            const pub = allPublishers.find(p => p.id === pubId);
+            if (!pub || !pub.aadharBase64) return;
+            document.getElementById('lightboxImg').src = pub.aadharBase64;
+            document.getElementById('aadharLightbox').classList.add('show');
+        };
+
+        window.closeLightbox = function (e, force = false) {
+            if (force || e.target.id === 'aadharLightbox') {
+                document.getElementById('aadharLightbox').classList.remove('show');
+                document.getElementById('lightboxImg').src = '';
+            }
+        };
+    </script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

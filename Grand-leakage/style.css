@@ -392,12 +392,14 @@ header {
 
 .wrapper {
     position: relative;
-    width: min(92%, 440px);
+    width: min(92%, 460px);
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
     background: var(--white);
     border-radius: var(--radius-xl);
     box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
-    padding: 2.75rem 2.25rem 2.25rem;
-    overflow: hidden;
+    padding: 2.5rem 2.25rem 2.25rem;
     transform: scale(0.92) translateY(10px);
     transition: transform var(--transition-normal), height var(--transition-normal);
     border: 1px solid var(--slate-200);
@@ -1049,9 +1051,176 @@ footer {
     color: var(--accent);
 }
 
+.btn-admin-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.5rem 1.15rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-full);
+    color: var(--slate-200);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.btn-admin-footer:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+}
+
 .footer-copyright {
     font-size: 0.88rem;
     color: var(--slate-500);
+}
+
+/* ==========================================================================
+   Account Type Selector & Aadhar Upload (Register Modal)
+   ========================================================================== */
+.account-type-group {
+    margin-bottom: 1.25rem;
+}
+
+.account-type-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--slate-700);
+    margin-bottom: 0.5rem;
+}
+
+.account-type-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+.account-type-option {
+    position: relative;
+}
+
+.account-type-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.account-type-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.5rem;
+    background: var(--slate-50);
+    border: 1.5px solid var(--slate-200);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: center;
+}
+
+.account-type-card ion-icon {
+    font-size: 1.35rem;
+    color: var(--slate-500);
+}
+
+.account-type-card span {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--slate-700);
+}
+
+.account-type-card small {
+    font-size: 0.72rem;
+    color: var(--slate-500);
+}
+
+.account-type-option input[type="radio"]:checked + .account-type-card {
+    background: var(--primary-50);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+.account-type-option input[type="radio"]:checked + .account-type-card ion-icon,
+.account-type-option input[type="radio"]:checked + .account-type-card span {
+    color: var(--primary);
+}
+
+.publisher-fields {
+    display: none;
+    animation: fadeIn 0.25s ease;
+}
+
+.publisher-fields.show {
+    display: block;
+}
+
+.aadhar-upload-box {
+    border: 2px dashed var(--slate-300);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    text-align: center;
+    background: var(--slate-50);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    margin-bottom: 1.25rem;
+}
+
+.aadhar-upload-box:hover {
+    border-color: var(--primary);
+    background: var(--primary-50);
+}
+
+.aadhar-upload-box ion-icon {
+    font-size: 1.85rem;
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+}
+
+.aadhar-upload-box p {
+    font-size: 0.85rem;
+    color: var(--slate-600);
+    margin: 0;
+}
+
+.aadhar-upload-box small {
+    font-size: 0.75rem;
+    color: var(--slate-500);
+}
+
+.aadhar-preview {
+    display: none;
+    margin-top: 0.75rem;
+    text-align: center;
+}
+
+.aadhar-preview.show {
+    display: block;
+}
+
+.aadhar-preview img {
+    max-height: 140px;
+    margin: 0 auto 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--slate-200);
+    box-shadow: var(--shadow-xs);
+}
+
+.aadhar-remove-btn {
+    background: #fee2e2;
+    color: var(--danger);
+    border: none;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 /* ==========================================================================

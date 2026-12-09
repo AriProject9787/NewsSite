@@ -243,7 +243,7 @@
                         <span>Home</span>
                     </button>
                 </a>
-                <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer" title="Instagram">
+                <a href="https://www.instagram.com/hack_tech_tamil/" target="_blank" rel="noopener noreferrer" title="Instagram">
                     <div class="instagram"><ion-icon name="logo-instagram"></ion-icon></div>
                 </a>
             </nav>
@@ -281,6 +281,12 @@
                 <a href="upload.html">Publish Article</a>
                 <a href="https://www.instagram.com/haris984290" target="_blank" rel="noopener noreferrer">Instagram</a>
             </div>
+            <div>
+                <a href="admin.html" class="btn-admin-footer">
+                    <ion-icon name="shield-checkmark-outline"></ion-icon>
+                    <span>Admin Login</span>
+                </a>
+            </div>
             <p class="footer-copyright">
                 <span class="highlight">&copy; 2024-2026 Grand-Leakage News Portal.</span> All rights reserved.
             </p>
@@ -292,16 +298,9 @@
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics.js";
         import { getDatabase, ref, get, child } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
         import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirebaseConfig } from "./firebase-config.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAGYH0CeVCQDESjcJdvikoKmeOyhLCYoyk",
-            authDomain: "grand-lekage-web.firebaseapp.com",
-            projectId: "grand-lekage-web",
-            storageBucket: "grand-lekage-web.appspot.com",
-            messagingSenderId: "185245033432",
-            appId: "1:185245033432:web:258e597d6b2b7ad46f48ad",
-            measurementId: "G-B4GCWFR374"
-        };
+        const firebaseConfig = await getFirebaseConfig();
 
         const app = initializeApp(firebaseConfig);
         const analytics = getAnalytics(app);
