@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Allow: /index.html
+Allow: /news-article.html
+Allow: /terms.html
+Disallow: /admin.html
+Disallow: /upload.html
+Disallow: /add-sample-news.html
+
+Sitemap: /sitemap.xml
