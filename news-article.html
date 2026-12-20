@@ -7,12 +7,12 @@
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="description" id="metaDescription" content="Read full news article on Grand-Leakage News Portal">
     <meta name="theme-color" content="#2563eb">
-    <link rel="canonical" id="canonicalLink" href="https://grand-lekage-web.web.app/news-article.html">
+    <link rel="canonical" id="canonicalLink" href="https://ariproject9787.github.io/NewsSite/news-article.html">
     <meta property="og:site_name" content="Grand-Leakage News Portal">
     <meta property="og:type" content="article">
     <meta property="og:title" id="ogTitle" content="News Article - Grand-Leakage">
     <meta property="og:description" id="ogDescription" content="Read full news article on Grand-Leakage News Portal">
-    <meta property="og:image" id="ogImage" content="images/back9.jpg">
+    <meta property="og:image" id="ogImage" content="https://ariproject9787.github.io/NewsSite/images/back9.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <title>News Article - Grand-Leakage</title>
     <script type="text/javascript">
@@ -385,7 +385,7 @@
                     document.getElementById('metaDescription')?.setAttribute('content', metaDesc || displayTitle);
                     document.getElementById('ogTitle')?.setAttribute('content', displayTitle);
                     document.getElementById('ogDescription')?.setAttribute('content', metaDesc || displayTitle);
-                    document.getElementById('ogImage')?.setAttribute('content', data.ImgUrl || 'images/back9.jpg');
+                    document.getElementById('ogImage')?.setAttribute('content', data.ImgUrl || 'https://ariproject9787.github.io/NewsSite/images/back9.jpg');
                     document.getElementById('canonicalLink')?.setAttribute('href', window.location.href);
 
                     // Inject NewsArticle Schema.org JSON-LD for search engines
@@ -397,7 +397,7 @@
                         "headline": displayTitle,
                         "articleSection": data.Subject || "News",
                         "datePublished": data.Datetime || "",
-                        "image": [data.ImgUrl || "https://grand-lekage-web.web.app/images/back9.jpg"],
+                        "image": [data.ImgUrl || "https://ariproject9787.github.io/NewsSite/images/back9.jpg"],
                         "author": {
                             "@type": "Person",
                             "name": data.PublisherName || data.PublisherEmail || "Grand-Leakage Staff"

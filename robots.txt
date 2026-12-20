@@ -1,10 +1,10 @@
 User-agent: *
-Allow: /
-Allow: /index.html
-Allow: /news-article.html
-Allow: /terms.html
-Disallow: /admin.html
-Disallow: /upload.html
-Disallow: /add-sample-news.html
+Allow: /NewsSite/
+Allow: /NewsSite/index.html
+Allow: /NewsSite/news-article.html
+Allow: /NewsSite/terms.html
+Disallow: /NewsSite/admin.html
+Disallow: /NewsSite/upload.html
+Disallow: /NewsSite/add-sample-news.html
 
-Sitemap: /sitemap.xml
+Sitemap: https://ariproject9787.github.io/NewsSite/sitemap.xml
