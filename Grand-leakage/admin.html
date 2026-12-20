@@ -1177,7 +1177,7 @@
                         <p class="admin-news-excerpt">${article.Content || ''}</p>
                     </div>
                     <div class="admin-news-actions">
-                        <a href="news-article.html?title=${encodedTitle}" target="_blank" class="btn-view-news">
+                        <a href="news-article.html?id=${encodeURIComponent(article.key)}&title=${encodedTitle}" target="_blank" class="btn-view-news">
                             <ion-icon name="eye-outline"></ion-icon> View
                         </a>
                         <button class="btn-reject" data-key="${encodeURIComponent(article.key)}" onclick="deleteNewsArticle(this)">

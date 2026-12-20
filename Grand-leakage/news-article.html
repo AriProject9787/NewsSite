@@ -309,26 +309,53 @@
         const auth = getAuth();
 
         const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
         const title = urlParams.get('title');
         const articleContainer = document.getElementById('news-article');
 
-        if (!title) {
-            articleContainer.innerHTML = `
-                <div class="empty-news-state">
-                    <ion-icon name="help-circle-outline"></ion-icon>
-                    <h3>No article specified</h3>
-                    <p>Please select an article from our headlines.</p>
-                    <a href="index.html" class="btn-action btn-home" style="margin-top: 1.5rem; display: inline-flex;">
-                        <ion-icon name="arrow-back-outline"></ion-icon> Back to Headlines
-                    </a>
-                </div>
-            `;
-        } else {
-            document.title = `${title} - Grand-Leakage`;
+        async function loadArticle() {
+            if (!id && !title) {
+                articleContainer.innerHTML = `
+                    <div class="empty-news-state">
+                        <ion-icon name="help-circle-outline"></ion-icon>
+                        <h3>No article specified</h3>
+                        <p>Please select an article from our headlines.</p>
+                        <a href="index.html" class="btn-action btn-home" style="margin-top: 1.5rem; display: inline-flex;">
+                            <ion-icon name="arrow-back-outline"></ion-icon> Back to Headlines
+                        </a>
+                    </div>
+                `;
+                return;
+            }
 
-            get(child(dbref, `/${title}`)).then((snapshot) => {
-                if (snapshot.exists()) {
-                    const data = snapshot.val();
+            try {
+                let data = null;
+
+                if (id && !/[.#$\[\]\/]/.test(id)) {
+                    const idSnap = await get(child(dbref, id));
+                    if (idSnap.exists()) {
+                        data = idSnap.val();
+                    }
+                }
+
+                if (!data && title && !/[.#$\[\]\/]/.test(title)) {
+                    const titleSnap = await get(child(dbref, title));
+                    if (titleSnap.exists()) {
+                        data = titleSnap.val();
+                    }
+                }
+
+                if (!data && title) {
+                    const allSnap = await get(dbref);
+                    if (allSnap.exists()) {
+                        const allItems = Object.values(allSnap.val());
+                        data = allItems.find(item => item.Title === title) || null;
+                    }
+                }
+
+                if (data) {
+                    const displayTitle = data.Title || title || 'Untitled Story';
+                    document.title = `${displayTitle} - Grand-Leakage`;
                     const publisherDisplay = data.PublisherName || data.PublisherEmail || 'Grand-Leakage Staff';
                     const contactDisplay = data.ContactDetail || '';
                     const fallbackImg = 'images/back9.jpg';
@@ -351,7 +378,7 @@
                             </div>
                         </div>
 
-                        <h1 class="article-headline">${title}</h1>
+                        <h1 class="article-headline">${displayTitle}</h1>
 
                         <div class="author-box">
                             <div class="author-avatar">
@@ -364,7 +391,7 @@
                         </div>
 
                         <div class="article-hero-img-wrap">
-                            <img src="${imgSrc}" class="article-hero-img" alt="${title}" onerror="this.onerror=null; this.src='images/back9.jpg';">
+                            <img src="${imgSrc}" class="article-hero-img" alt="${displayTitle}" onerror="this.onerror=null; this.src='images/back9.jpg';">
                         </div>
 
                         <div class="article-body-text">
@@ -385,14 +412,14 @@
                         <div class="empty-news-state">
                             <ion-icon name="alert-circle-outline"></ion-icon>
                             <h3>Article Not Found</h3>
-                            <p>The story "${title}" could not be located in our database.</p>
+                            <p>The story "${title || id}" could not be located in our database.</p>
                             <a href="index.html" class="btn-action btn-home" style="margin-top: 1.5rem; display: inline-flex;">
                                 <ion-icon name="arrow-back-outline"></ion-icon> Return to Home
                             </a>
                         </div>
                     `;
                 }
-            }).catch((error) => {
+            } catch (error) {
                 console.error("Firebase error:", error);
                 articleContainer.innerHTML = `
                     <div class="empty-news-state">
@@ -404,8 +431,10 @@
                         </a>
                     </div>
                 `;
-            });
+            }
         }
+
+        loadArticle();
 
         window.copyArticleLink = function () {
             navigator.clipboard.writeText(window.location.href).then(() => {

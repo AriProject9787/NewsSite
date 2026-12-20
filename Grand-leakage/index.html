@@ -549,7 +549,7 @@
             const dbRef = ref(db, 'news');
             get(dbRef).then((snapshot) => {
                 if (snapshot.exists()) {
-                    allArticles = Object.values(snapshot.val());
+                    allArticles = Object.entries(snapshot.val()).map(([key, item]) => ({ _key: key, ...item }));
                     filteredArticles = allArticles;
                     displayArticles();
                     updatePaginationControls();
@@ -614,6 +614,7 @@
                 const fallbackImg = 'images/back9.jpg';
                 const imgSrc = article.ImgUrl ? article.ImgUrl : fallbackImg;
                 const encodedTitle = encodeURIComponent(article.Title || '');
+                const articleUrl = `news-article.html?id=${encodeURIComponent(article._key || '')}&title=${encodedTitle}`;
 
                 const articleHTML = `
                     <article class="artical">
@@ -625,13 +626,13 @@
                                             <ion-icon name="time-outline" style="vertical-align: -1px; margin-right: 3px;"></ion-icon>
                                             ${article.Datetime || 'Recent'}
                                         </small>
-                                        <a href="news-article.html?title=${encodedTitle}">
+                                        <a href="${articleUrl}">
                                             <img src="${imgSrc}" class="newsImg" alt="${article.Title || 'News'}" onerror="this.onerror=null; this.src='images/back9.jpg';">
                                         </a>
                                     </td>
                                     <td class="td2">
                                         <h5 class="newsSubject">${article.Subject || 'News'}</h5>
-                                        <a href="news-article.html?title=${encodedTitle}">
+                                        <a href="${articleUrl}">
                                             <h4 class="newsTitle">${article.Title || 'Untitled Story'}</h4>
                                         </a>
                                         <p class="newsContent">${article.Content || ''}</p>
